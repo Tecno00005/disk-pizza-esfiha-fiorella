@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { buildFlavorCatalog } from '../data/catalog';
@@ -74,13 +73,9 @@ export function FlavorGuide() {
         </div>
 
         <ul className="mt-8 grid gap-px overflow-hidden rounded-[28px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-3" role="tabpanel">
-          {list.map((f, i) => (
-            <motion.li
+          {list.map((f) => (
+            <li
               key={f.key}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (i % 6) * 0.03 }}
               className="flex flex-col bg-wine-deep p-5 transition hover:bg-[#5a1714]"
             >
               <h3 className="font-display-tight text-[22px] font-semibold">{f.name}</h3>
@@ -99,7 +94,7 @@ export function FlavorGuide() {
                   </button>
                 ))}
               </div>
-            </motion.li>
+            </li>
           ))}
           {list.length === 0 && <li className="bg-wine-deep p-8 text-center text-cream/70 sm:col-span-2 lg:col-span-3">Nenhum sabor com “{query}”.</li>}
         </ul>

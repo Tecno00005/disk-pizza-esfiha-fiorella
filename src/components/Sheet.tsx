@@ -125,7 +125,7 @@ export function Sheet({ open, onClose, placement = 'center', title, hideTitle, c
       {open && (
         <div className="fixed inset-0 z-[60] flex items-end justify-center md:items-center" role="presentation">
           <motion.div
-            className="absolute inset-0 bg-ink/55 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-ink/60"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Bike, Star, Timer } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { store } from '../config/store';
 import { asset } from '../components/Img';
 import { formatMoney } from '../utils/money';
@@ -16,8 +17,19 @@ const fade = {
 
 export function Hero() {
   const status = useStoreStatus();
+  const ref = useRef<HTMLElement>(null);
+
+  // A pizza só gira enquanto o hero está na tela.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute('data-offscreen', !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section id="topo" className="grain relative isolate overflow-hidden bg-ink text-cream">
+    <section ref={ref} id="topo" className="grain relative isolate overflow-hidden bg-ink text-cream">
       {/* Luz quente de fundo */}
       <div
         className="absolute inset-0 -z-10 opacity-90"
@@ -112,7 +124,9 @@ export function Hero() {
           >
             <div className="absolute inset-[-8%] rounded-full border border-dashed border-gold/25" aria-hidden="true" />
             <div className="absolute inset-[-16%] hidden rounded-full border border-white/5 md:block" aria-hidden="true" />
-            <div className="animate-spin-slow absolute inset-0 overflow-hidden rounded-full shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9),0_0_0_10px_rgb(255_255_255/0.03)]">
+            {/* Sombra fixa atrás da pizza (não gira junto: menos trabalho de composição). */}
+            <div className="absolute inset-0 rounded-full shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9),0_0_0_10px_rgb(255_255_255/0.03)]" aria-hidden="true" />
+            <div className="animate-spin-slow absolute inset-0 overflow-hidden rounded-full">
               <picture>
                 <source media="(min-width: 768px)" srcSet={asset('banners/hero-pepperoni-1600.webp')} />
                 <img

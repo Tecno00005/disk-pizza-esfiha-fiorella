@@ -9,6 +9,8 @@ import { getStoreStatus } from '../utils/hours';
 import { maskPhone, validateCustomer, validatePayment } from '../utils/validation';
 
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/auditoria/instadelivery-snapshot-2026-12-11.json', import.meta.url), 'utf8'));
+const ajustes = JSON.parse(readFileSync(new URL('../../docs/auditoria/ajustes-catalogo.json', import.meta.url), 'utf8'));
+const renomeadas = new Map<number, { de: string; para: string }>(ajustes.renomearOpcoes.map((r: { opcaoId: number }) => [r.opcaoId, r]));
 
 describe('Cardápio x snapshot oficial', () => {
   it('preserva todas as categorias visíveis', () => {
@@ -19,7 +21,7 @@ describe('Cardápio x snapshot oficial', () => {
     expect(categories).toHaveLength(5);
   });
 
-  it('preserva todos os produtos, preços e opções', () => {
+  it('preserva todos os produtos, preços e opções (salvo os ajustes documentados)', () => {
     let itemCount = 0;
     let optionCount = 0;
     for (const g of snapshot.groups) {
@@ -40,14 +42,26 @@ describe('Cardápio x snapshot oficial', () => {
             const opt = grp.options.find((x) => x.id === String(o.id));
             expect(opt, o.name).toBeDefined();
             expect(opt!.price).toBe(Math.round(Number(o.price) * 100));
-            expect(opt!.name).toBe(String(o.name).replace(/\s+/g, ' ').trim());
+            const original = String(o.name).replace(/\s+/g, ' ').trim();
+            const r = renomeadas.get(o.id);
+            if (r) {
+              expect(r.de).toBe(original);
+              expect(opt!.name).toBe(r.para);
+              expect(opt!.adjustment).toBeTruthy();
+            } else {
+              expect(opt!.name).toBe(original);
+            }
           }
         }
       }
     }
     expect(products).toHaveLength(itemCount);
     expect(itemCount).toBe(21);
-    expect(products.reduce((n, p) => n + p.groups.reduce((m, g) => m + g.options.length, 0), 0)).toBe(optionCount);
+    expect(optionCount).toBe(328);
+    // Únicas opções extras: as adicionadas em docs/auditoria/ajustes-catalogo.json (Fratelo na Grande 2 e 3 sabores)
+    const extras = products.flatMap((p) => p.groups.flatMap((g) => g.options.filter((o) => o.id.startsWith('ajuste-'))));
+    expect(extras.map((o) => o.id).sort()).toEqual(ajustes.adicionarOpcoes.map((a: { id: string }) => a.id).sort());
+    expect(products.reduce((n, p) => n + p.groups.reduce((m, g) => m + g.options.length, 0), 0)).toBe(optionCount + extras.length);
   });
 });
 
@@ -61,12 +75,12 @@ describe('Regras de preço', () => {
     expect(unitPrice(m2s, sel)).toBe(5200); // 2 × R$ 26,00
   });
 
-  it('3 sabores multiplica o maior terço por 3 (regra original)', () => {
+  it('3 sabores completos cobram a Grande inteira do sabor mais caro (sem R$ 62,01)', () => {
     const g3 = getProduct('5387554')!;
     const grp = g3.groups[0];
     const ids = ['1/3 Atum', '1/3 Calabresa', '1/3 Frango'].map((n) => grp.options.find((o) => o.name === n)!.id);
     const sel = { [grp.id]: Object.fromEntries(ids.map((id) => [id, 1])) };
-    expect(unitPrice(g3, sel)).toBe(2067 * 3);
+    expect(unitPrice(g3, sel)).toBe(6200); // antes: 3 × R$ 20,67 = R$ 62,01
   });
 
   it('pizza de 1 sabor usa o preço do sabor', () => {
@@ -129,7 +143,7 @@ describe('Pedido e WhatsApp', () => {
     expect(msg).toContain('Cartão de débito — Maquininha');
     expect(order.id).toMatch(/^\d{9}$/);
     const url = whatsappUrl(msg);
-    expect(url.startsWith('https://wa.me/5542999711898?text=')).toBe(true);
+    expect(url.startsWith('https://api.whatsapp.com/send/?phone=5542999711898&text=')).toBe(true);
     expect(decodeURIComponent(url.split('text=')[1])).toBe(msg);
   });
 });
@@ -148,6 +162,13 @@ describe('Utilidades', () => {
   it('horário: terça 19h aberto, segunda fechado', () => {
     expect(getStoreStatus(new Date('2026-12-08T22:00:00Z')).open).toBe(true); // ter 19:00 SP
     expect(getStoreStatus(new Date('2026-12-07T22:00:00Z')).open).toBe(false); // seg 19:00 SP
+  });
+  it('horário: quinta segue 18:30–23:00 (não mais 00:00–23:59)', () => {
+    expect(getStoreStatus(new Date('2026-12-10T13:00:00Z')).open).toBe(false); // qui 10:00 SP
+    expect(getStoreStatus(new Date('2026-12-10T21:29:00Z')).open).toBe(false); // qui 18:29 SP
+    expect(getStoreStatus(new Date('2026-12-10T21:30:00Z')).open).toBe(true); // qui 18:30 SP
+    expect(getStoreStatus(new Date('2026-12-11T02:00:00Z')).open).toBe(true); // qui 23:00 SP
+    expect(getStoreStatus(new Date('2026-12-11T02:01:00Z')).open).toBe(false); // qui 23:01 SP
   });
   it('Pix copia e cola tem CRC válido e campos obrigatórios', () => {
     const payload = buildPixPayload({ key: '19073381000167', receiverName: 'Luiz Odirlei de Oliveira', receiverCity: 'IMBITUVA', amount: 3050, txid: 'FIORELLA123' });

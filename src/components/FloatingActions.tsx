@@ -2,13 +2,17 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronRight, ShoppingBag } from 'lucide-react';
 import { store } from '../config/store';
 import { useCart } from '../hooks/useCart';
+import { useHeaderHidden } from '../hooks/useHeaderHidden';
 import { useUI } from '../hooks/useUI';
 import { formatMoney } from '../utils/money';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { whatsappChatUrl } from '../services/order';
 
 export function FloatingActions() {
   const { count, totals } = useCart();
   const { setCartOpen, toasts, dismissToast } = useUI();
+  const headerHidden = useHeaderHidden();
+  const cartLabel = `Abrir carrinho, ${count} ${count === 1 ? 'item' : 'itens'}, subtotal ${formatMoney(totals.subtotal)}`;
 
   return (
     <>
@@ -37,7 +41,7 @@ export function FloatingActions() {
         </AnimatePresence>
       </div>
 
-      {/* Barra do carrinho no celular */}
+      {/* Barra do carrinho no celular (sempre visível com itens) */}
       <AnimatePresence>
         {count > 0 && (
           <motion.div
@@ -50,20 +54,42 @@ export function FloatingActions() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="flex h-[58px] w-full items-center gap-3 rounded-full bg-tomato pr-4 pl-2 text-white shadow-[0_18px_40px_-14px_rgb(200_52_31)]"
+              aria-label={cartLabel}
+              className="flex h-[60px] w-full items-center gap-3 rounded-full bg-tomato pr-4 pl-2 text-white shadow-[0_12px_28px_-12px_rgb(200_52_31)] active:bg-wine"
             >
-              <span className="tabular grid size-[42px] place-items-center rounded-full bg-white/15 text-sm font-extrabold">{count}</span>
-              <span className="flex-1 text-left text-[16px] font-bold">Ver carrinho</span>
-              <span className="tabular text-[16px] font-bold">{formatMoney(totals.subtotal)}</span>
+              <span className="tabular grid size-[44px] place-items-center rounded-full bg-white/15 text-sm font-extrabold">{count}</span>
+              <span className="flex-1 text-left leading-tight">
+                <span className="block text-[16px] font-bold">Ver carrinho</span>
+                <span className="block text-[12px] font-semibold text-white/80">+ {formatMoney(store.delivery.fixedFee)} de entrega</span>
+              </span>
+              <span className="tabular text-[17px] font-bold">{formatMoney(totals.subtotal)}</span>
               <ChevronRight className="size-5" aria-hidden="true" />
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
+      {/* Carrinho flutuante no desktop: aparece quando o cabeçalho some ao rolar */}
+      {count > 0 && (
+        <button
+          type="button"
+          onClick={() => setCartOpen(true)}
+          aria-label={cartLabel}
+          tabIndex={headerHidden ? 0 : -1}
+          aria-hidden={!headerHidden}
+          className={`fixed right-24 bottom-6 z-40 hidden h-14 items-center gap-3 rounded-full bg-tomato pr-5 pl-2 text-white shadow-[0_12px_28px_-12px_rgb(200_52_31)] transition duration-300 hover:bg-wine md:flex ${
+            headerHidden ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+          }`}
+        >
+          <span className="tabular grid size-10 place-items-center rounded-full bg-white/15 text-sm font-extrabold">{count}</span>
+          <span className="text-[15px] font-bold">Ver carrinho</span>
+          <span className="tabular text-[15px] font-bold">{formatMoney(totals.subtotal)}</span>
+        </button>
+      )}
+
       {/* WhatsApp flutuante */}
       <a
-        href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site da Fiorella.')}`}
+        href={whatsappChatUrl()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Falar com a Fiorella no WhatsApp ${store.whatsappDisplay}`}

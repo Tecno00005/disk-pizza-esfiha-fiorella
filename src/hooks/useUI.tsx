@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Selections } from '../data/types';
 
 export interface ProductModalState {
@@ -50,6 +50,11 @@ export function UIProvider({ children }: { children: ReactNode }) {
     },
     [dismissToast],
   );
+
+  // Ao abrir o carrinho ou o checkout, o aviso "Adicionado" some para não cobrir o título do painel.
+  useEffect(() => {
+    if (cartOpen || checkoutOpen) setToasts([]);
+  }, [cartOpen, checkoutOpen]);
 
   const value = useMemo<UIContextValue>(
     () => ({

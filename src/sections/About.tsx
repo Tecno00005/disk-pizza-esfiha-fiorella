@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { Clock3, CreditCard, PieChart, Sparkles } from 'lucide-react';
 import { Img } from '../components/Img';
+import { useReveal } from '../hooks/useReveal';
 import { store } from '../config/store';
 import { products } from '../data/catalog';
 
@@ -14,16 +15,13 @@ const features = [
 ];
 
 export function About() {
+  const revealA = useReveal<HTMLDivElement>();
+  const revealB = useReveal<HTMLDivElement>();
   return (
     <section id="casa" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28" aria-labelledby="casa-title">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
+          <div ref={revealA}>
             <Img
               name="banners/cheese-pull"
               variant="banner"
@@ -31,14 +29,8 @@ export function About() {
               alt="Fatia de pizza sendo servida com queijo derretido"
               wrapperClassName="aspect-[4/5] w-[82%] rounded-[32px] shadow-lift"
             />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="absolute right-0 -bottom-8 w-[48%]"
-          >
+          </div>
+          <div ref={revealB} style={{ '--reveal-delay': '120ms' } as CSSProperties} className="absolute right-0 -bottom-8 w-[48%]">
             <Img
               name="banners/preparo-esfiha"
               variant="banner"
@@ -46,7 +38,7 @@ export function About() {
               alt="Esfihas abertas sendo preparadas"
               wrapperClassName="aspect-square rounded-[28px] border-[6px] border-cream shadow-lift"
             />
-          </motion.div>
+          </div>
         </div>
 
         <div className="pt-8 lg:pt-0">

@@ -11,9 +11,9 @@
 | --- | --- | --- |
 | Categorias (abas) | 5 | 5 |
 | Produtos | 21 | 21 |
-| Opções/sabores (somando todos os produtos) | 328 | 328 |
+| Opções/sabores (somando todos os produtos) | 328 | 330 (328 originais + 2 Fratelo adicionados — ver ajustes) |
 
-A conferência é automática: `npm test` compara cada categoria, produto, grupo de opções, mínimo/máximo, nome e preço com o snapshot.
+A conferência é automática: `npm test` compara cada categoria, produto, grupo de opções, mínimo/máximo, nome e preço com o snapshot. As únicas diferenças permitidas são as listadas em [`docs/auditoria/ajustes-catalogo.json`](auditoria/ajustes-catalogo.json) (o snapshot nunca é editado).
 
 ## Navegação do site original
 
@@ -57,6 +57,7 @@ A lista completa de sabores, ingredientes e preços está no snapshot e no site 
 2. **Pizzas de 2 e 3 sabores** (grupos `is_pizza`): cada sabor escolhido é cobrado pelo valor do **sabor mais caro** selecionado. Ex.: Média 1/2 Peruana (R$ 26) + 1/2 Queijo (R$ 21) = 2 × R$ 26 = **R$ 52,00**.
 3. **Esfihas**: soma de preço × quantidade de cada sabor (até 50 unidades por item).
 4. Pizzas de 1 sabor e bebidas: preço do sabor / preço do produto.
+5. **Pizza completa (ajuste de 12/2026):** em pizzas de 2 ou 3 sabores com todos os sabores escolhidos, o sabor mais caro vale o preço da pizza inteira de 1 sabor do mesmo tamanho — *somente* quando a fração cadastrada é exatamente esse preço dividido e arredondado ao centavo. Resultado: 3 × R$ 20,67 deixa de dar R$ 62,01 e passa a R$ 62,00 (preço da Grande Queijo); 3 × R$ 19,33 passa de R$ 57,99 para R$ 58,00. Frações com preço próprio continuam pela regra original. Tudo em centavos inteiros (`src/utils/pricing.ts`).
 
 ## Não existem no cardápio atual
 
@@ -81,19 +82,43 @@ Bordas recheadas, adicionais, combos, promoções ativas, produtos "mais vendido
 | Chave Pix | CNPJ 19.073.381/0001-67 — favorecido "Luiz Odirlei de Oliveira" |
 | Avaliação | 5.0 |
 | Redes sociais | Nenhuma cadastrada |
-| Horários | Dom e Seg: fechado · Ter, Qua, Sex: 18:30–23:00 · **Qui: 00:00–23:59** · Sáb: 18:00–23:00 |
+| Horários (cadastro original) | Dom e Seg: fechado · Ter, Qua, Sex: 18:30–23:00 · **Qui: 00:00–23:59** · Sáb: 18:00–23:00 |
+| Horários (novo site) | Dom e Seg: fechado · **Ter a Sex: 18:30–23:00** · Sáb: 18:00–23:00 (quinta corrigida em 11/12/2026) |
+| Pedidos fora do horário | A plataforma original bloqueia; o novo site também (`blockOrdersWhenClosed: true`), com aviso já no carrinho |
 
-## Pontos que precisam de validação da pizzaria
+## Pontos tratados na auditoria final (12/2026)
 
-1. **Quinta-feira 00:00–23:59** — parece configuração provisória/engano no InstaDelivery. O novo site reproduz o cadastro (`src/config/store.ts`).
-2. **1/2 Banana (Pizza Média - 2 Sabores) custa R$ 0,00** no cadastro original. Como o meio a meio cobra pelo sabor mais caro, o total nunca fica zerado, mas o valor deveria ser conferido (na grande custa R$ 33).
-3. **"1/2 Fratelo (Da Casa)" só existe na Média 2 sabores** — não aparece na Grande 2 sabores nem na Grande 3 sabores.
-4. **"Banana nevada"** nos produtos meio a meio aparece sem o prefixo "1/2"/"1/3" e com descrição incompleta ("Mussarela, banana, chocolate branco"); na Esfiha Doce a descrição começa com "Mussarela".
-5. **Preços de 1/3 com dízima** (ex.: R$ 20,67, R$ 19,33): a regra original gera totais como R$ 62,01 e R$ 57,99. Reproduzido fielmente; vale arredondar no cadastro.
-6. **Nomes**: "Eldourado" (pizza) × "Eldorado" (esfiha); "Pizzaíolo" (pizza) × "Pizzaiolo" (esfiha); "Estrogonofe" (esfiha) × "Strogonoff" (pizza). Mantidos como no original.
-7. **Chave Pix**: é um CNPJ com favorecido pessoa física. Confirmar antes de divulgar. Para ocultar a chave, deixe `pix.key` vazio em `src/config/store.ts`.
-8. **Qual telefone recebe os pedidos**: o site usa o WhatsApp do botão original, (42) 99971-1898. O telefone (42) 99165-7562 aparece como contato.
-9. **Fotos**: as fotos de pizzas e esfihas são ilustrativas (Unsplash, licença livre para uso comercial). As fotos das bebidas são as mesmas do cardápio atual. O ideal é substituir por fotos reais da casa.
+| # | Ponto | Situação |
+| --- | --- | --- |
+| 1 | **Quinta-feira 00:00–23:59** | **Corrigido** para 18:30–23:00 (confirmado pelo responsável). Atualizado em `src/config/store.ts` e nos dados estruturados do `index.html`; teste garante que os dois batem. |
+| 2 | **1/2 Banana (Média 2 Sabores) = R$ 0,00** — opção `9807445` | **Mantido e documentado.** Nenhum preço foi atribuído. Como a pizza exige 2 sabores e cobra o mais caro, nunca sai de graça (ex.: com 1/2 Presunto = R$ 38,00, que é o "a partir de" exibido). Pela regra das outras metades seria R$ 23,00 (Média Banana R$ 46 ÷ 2). **Pendência do proprietário.** |
+| 3 | **Fratelo (Da Casa)** ausente na Grande 2 e 3 sabores | **Corrigido** (autorizado). Adicionados "1/2 Fratelo (Da Casa)" = R$ 43,00 e "1/3 Fratelo (Da Casa)" = R$ 28,67, pela mesma regra das demais frações (Grande Fratelo R$ 86,00 ÷ 2 ou ÷ 3); descrição copiada da opção oficial `9816346`. Pizza completa com Fratelo: R$ 86,00. Rastreável em `ajustes-catalogo.json`. |
+| 4 | **"Banana nevada"** sem fração | **Padronizado** só o nome exibido: "1/2 Banana Nevada" (Média e Grande 2 sabores), "1/3 Banana Nevada" (Grande 3 sabores), "Banana Nevada" (esfiha). Receita, descrição e preço inalterados. |
+| 5 | **Arredondamento de 1/3** (R$ 62,01 / R$ 57,99) | **Regra ajustada** (autorizado), sem arredondamento arbitrário — ver regra 5 acima. |
+| 6 | **Nomes inconsistentes** | **Só proposta** (abaixo). Nada foi renomeado. |
+| 7 | **Pix**: chave CNPJ 19.073.381/0001-67 com favorecido pessoa física "Luiz Odirlei de Oliveira" | **Mantido como cadastrado.** Pendência do proprietário. Para ocultar a chave: `pix.key = ''`. |
+| 8 | **Telefones** | Pedidos vão **somente** para (42) 99971-1898 (`5542999711898`, botão de WhatsApp original). (42) 99165-7562 aparece apenas como "telefone cadastrado". Teste automatizado garante o número. |
+| 9 | **Fotos ilustrativas** | Mantidas até haver fotos oficiais; agora sinalizadas como "Foto ilustrativa" no produto e no cardápio. Lista de substituição em [`IMAGENS.md`](IMAGENS.md). |
+
+### Outras divergências de preço encontradas (mantidas, para conferência do proprietário)
+
+Comparando cada fração com o preço da pizza inteira de 1 sabor do mesmo tamanho:
+
+- **Média 2 Sabores:** 1/2 Xizi R$ 26,00 (Média Xizi R$ 56 ÷ 2 = R$ 28,00); 1/2 Brigadeiro, 1/2 Prestígio, 1/2 Crocante e 1/2 Banana Nevada a R$ 28,00 (Média doce R$ 46 ÷ 2 = R$ 23,00); 1/2 Banana R$ 0,00.
+- **Grande 3 Sabores:** 1/3 Siciliana R$ 24,00 (Grande Siciliana R$ 68 ÷ 3 = R$ 22,67); 1/3 Calabresa com Catupiry R$ 22,67 (R$ 62 ÷ 3 = R$ 20,67).
+- **Grande 2 Sabores:** todas as metades conferem.
+
+### Proposta de padronização de nomes (aguarda aprovação — nada foi alterado)
+
+| Hoje | Onde | Proposta |
+| --- | --- | --- |
+| Eldourado | todas as pizzas salgadas | **Eldorado** (grafia correta, já usada na esfiha) |
+| Eldorado | Esfihas Salgadas | manter |
+| Pizzaíolo | todas as pizzas salgadas | **Pizzaiolo** (sem acento, como na esfiha) |
+| Strogonoff de Carne / de Frango | todas as pizzas salgadas | escolher **uma** grafia para pizza e esfiha: "Strogonoff" (mais usada em cardápios) ou "Estrogonofe" (forma aportuguesada) |
+| Estrogonofe de Carne / de Frango | Esfihas Salgadas | idem |
+
+Para aplicar após aprovação: acrescentar entradas em `renomearOpcoes` de `docs/auditoria/ajustes-catalogo.json` e rodar `node scripts/build-catalog.mjs` (os testes verificam cada renomeação).
 
 ## Limitações
 

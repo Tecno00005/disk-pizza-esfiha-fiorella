@@ -1,7 +1,8 @@
-import { motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { Plus } from 'lucide-react';
 import type { Product } from '../data/types';
 import { useCart } from '../hooks/useCart';
+import { useReveal } from '../hooks/useReveal';
 import { useUI } from '../hooks/useUI';
 import { formatMoney } from '../utils/money';
 import { fromPrice } from '../utils/pricing';
@@ -20,15 +21,10 @@ export function ProductCard({ product, matched, index = 0 }: { product: Product;
   const price = fromPrice(product);
   const hasOptions = product.groups.length > 0;
   const label = flavorsLabel(product);
+  const reveal = useReveal<HTMLElement>();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, delay: Math.min(index, 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative"
-    >
+    <article ref={reveal} style={{ '--reveal-delay': `${(index % 2) * 70}ms` } as CSSProperties} className="group relative">
       <button
         type="button"
         onClick={() => openProduct({ productId: product.id })}
@@ -46,7 +42,7 @@ export function ProductCard({ product, matched, index = 0 }: { product: Product;
             />
           )}
           {product.tag && (
-            <span className="absolute top-2 left-2 rounded-full bg-paper/95 px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-wine-deep shadow-sm backdrop-blur sm:top-4 sm:left-4 sm:text-xs">
+            <span className="absolute top-2 left-2 rounded-full bg-paper/95 px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-wine-deep shadow-sm sm:top-4 sm:left-4 sm:text-xs">
               {product.tag}
             </span>
           )}
@@ -61,7 +57,7 @@ export function ProductCard({ product, matched, index = 0 }: { product: Product;
           )}
           <div className="mt-auto flex items-end justify-between gap-2 pt-3">
             <p className="leading-none">
-              {hasOptions && <span className="block text-[11px] font-semibold text-muted">a partir de</span>}
+              {hasOptions && <span className="block text-[12px] font-semibold text-muted">a partir de</span>}
               <span className="tabular font-display-tight text-[22px] font-semibold text-ink">{formatMoney(price)}</span>
             </p>
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-tomato text-white shadow-[0_8px_18px_-8px_rgb(200_52_31)] transition duration-300 group-hover:rotate-90 group-hover:bg-wine">
@@ -70,7 +66,7 @@ export function ProductCard({ product, matched, index = 0 }: { product: Product;
           </div>
         </div>
       </button>
-    </motion.article>
+    </article>
   );
 }
 
@@ -78,12 +74,11 @@ export function DrinkCard({ product, index = 0 }: { product: Product; index?: nu
   const { add, items, setQuantity } = useCart();
   const { toast } = useUI();
   const inCart = items.find((i) => i.productId === product.id && !i.note && Object.keys(i.selections).length === 0);
+  const reveal = useReveal<HTMLElement>();
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: 0.5, delay: Math.min(index, 6) * 0.04 }}
+    <article
+      ref={reveal}
+      style={{ '--reveal-delay': `${(index % 4) * 50}ms` } as CSSProperties}
       className="flex flex-col overflow-hidden rounded-[22px] bg-paper ring-1 ring-line/70 transition hover:shadow-card"
     >
       {product.image && (
@@ -131,6 +126,6 @@ export function DrinkCard({ product, index = 0 }: { product: Product; index?: nu
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

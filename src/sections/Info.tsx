@@ -5,6 +5,7 @@ import { store } from '../config/store';
 import { useStoreStatus } from '../hooks/useStoreStatus';
 import { useUI } from '../hooks/useUI';
 import { formatMoney } from '../utils/money';
+import { whatsappChatUrl } from '../services/order';
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${store.address.street}, ${store.address.city} - ${store.address.state}`)}`;
 
@@ -85,7 +86,7 @@ export function StoreInfoContent({ compact = false }: { compact?: boolean }) {
         <p className="mt-2 font-display-tight text-2xl font-semibold">{store.address.full}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <a
-            href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site da Fiorella.')}`}
+            href={whatsappChatUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1f8f4e] px-5 text-sm font-bold text-white transition hover:bg-[#187a42]"

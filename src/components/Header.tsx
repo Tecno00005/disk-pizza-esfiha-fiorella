@@ -30,16 +30,12 @@ export function Header() {
   const solid = scrolled;
 
   return (
-    <motion.header
-      className="fixed inset-x-0 top-0 z-40"
-      animate={{ y: hidden ? -96 : 0 }}
-      transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-[transform,visibility] duration-300 ease-[var(--ease-out-soft)] will-change-transform ${
+        hidden ? 'invisible -translate-y-full' : 'visible translate-y-0'
+      }`}
     >
-      <div
-        className={`transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
-          solid ? 'bg-cream/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl' : 'bg-transparent'
-        }`}
-      >
+      <div className={`transition-colors duration-300 ${solid ? 'bg-cream shadow-[0_1px_0_var(--color-line)]' : 'bg-transparent'}`}>
         <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-3 px-4 md:h-20 md:px-8">
           <a href="#topo" className="flex items-center gap-3" aria-label="Fiorella — início">
             <Logo size={48} className="md:size-[54px]!" />
@@ -111,6 +107,6 @@ export function Header() {
       <span className="sr-only" aria-live="polite">
         {store.shortName}: {status.label}
       </span>
-    </motion.header>
+    </header>
   );
 }

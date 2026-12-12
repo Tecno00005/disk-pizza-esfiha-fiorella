@@ -8,6 +8,7 @@ import { useUI } from '../hooks/useUI';
 import { describeItem } from '../services/order';
 import { formatMoney } from '../utils/money';
 import { Img } from './Img';
+import { ClosedNotice } from './ClosedNotice';
 import { QuantityStepper } from './QuantityStepper';
 import { Sheet } from './Sheet';
 
@@ -158,6 +159,7 @@ export function CartDrawer() {
           </div>
 
           <div className="shrink-0 border-t border-line bg-paper px-5 pt-4 pb-[max(16px,env(safe-area-inset-bottom))] md:px-7">
+            <ClosedNotice className="mb-3" />
             <dl className="space-y-1.5 text-[15px]">
               <div className="flex justify-between">
                 <dt className="text-muted">Subtotal</dt>

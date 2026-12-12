@@ -33,43 +33,40 @@ function search(query: string): Hit[] {
   return hits;
 }
 
-export function Menu() {
+/** Barra fixa (busca + categorias). Isolada para que rolagem/scrollspy não re-renderizem o cardápio inteiro. */
+function CategoryBar({ query, setQuery }: { query: string; setQuery: (q: string) => void }) {
   const [active, setActive] = useState(categories[0].id);
-  const [query, setQuery] = useState('');
-  const navRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const headerHidden = useHeaderHidden();
-  const hits = useMemo(() => search(query), [query]);
   const searching = query.trim().length > 0;
 
-  // Destaque da categoria visível (scrollspy)
+  // Scrollspy com IntersectionObserver: a categoria que cruza a linha a 38% da altura da tela fica ativa.
   useEffect(() => {
-    if (searching) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const line = window.innerHeight * 0.38;
-      let current = categories[0].id;
-      for (const c of categories) {
-        const el = document.getElementById(`cat-${c.slug}`);
-        if (el && el.getBoundingClientRect().top <= line) current = c.id;
-      }
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
+    if (searching || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const id = (e.target as HTMLElement).dataset.cat ?? categories[0].id;
+          if (e.isIntersecting) setActive(id);
+          // Voltou para cima do cardápio: a primeira categoria volta a ser a ativa.
+          else if (id === categories[0].id && e.boundingClientRect.top > 0) setActive(id);
+        }
+      },
+      { rootMargin: '-38% 0px -61% 0px' },
+    );
+    categories.forEach((c) => {
+      const el = document.getElementById(`cat-${c.slug}`);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, [searching]);
 
-  // Mantém a pílula ativa visível na barra horizontal
+  // Mantém a pílula ativa visível rolando só a barra horizontal (scrollIntoView interrompia a rolagem da página).
   useEffect(() => {
-    const el = navRef.current?.querySelector<HTMLElement>(`[data-pill="${active}"]`);
-    el?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const nav = navRef.current;
+    const el = nav?.querySelector<HTMLElement>(`[data-pill="${active}"]`);
+    if (!nav || !el || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({ left: el.offsetLeft - (nav.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
   }, [active]);
 
   const jump = (slug: string, id: string) => {
@@ -77,6 +74,62 @@ export function Menu() {
     setActive(id);
     window.setTimeout(() => document.getElementById(`cat-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 10);
   };
+
+  return (
+    <div
+      className={`sticky top-[72px] z-30 mt-8 border-y border-line/80 bg-cream transition-transform duration-300 ease-[var(--ease-out-soft)] will-change-transform md:top-20 ${
+        headerHidden ? '-translate-y-[72px] md:-translate-y-20' : 'translate-y-0'
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:px-8">
+        <div className="relative md:order-2 md:w-80">
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted" aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              if (e.target.value) document.getElementById('cardapio-lista')?.scrollIntoView({ block: 'start' });
+            }}
+            placeholder="Buscar pizza, sabor, esfiha, bebida…"
+            aria-label="Buscar no cardápio"
+            className="h-11 w-full rounded-full border border-line bg-paper pr-10 pl-11 text-[15px] placeholder:text-muted/70 focus:border-gold focus:ring-4 focus:ring-gold/20 focus:outline-none"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery('')} className="absolute top-1/2 right-2 grid size-8 -translate-y-1/2 place-items-center rounded-full hover:bg-sand" aria-label="Limpar busca">
+              <X className="size-4" />
+            </button>
+          )}
+        </div>
+        <nav ref={navRef} aria-label="Categorias do cardápio" className="no-scrollbar relative -mx-4 flex gap-2 overflow-x-auto px-4 md:order-1 md:mx-0 md:flex-1 md:px-0">
+          {categories.map((c) => {
+            const isActive = !searching && active === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                data-pill={c.id}
+                onClick={() => jump(c.slug, c.id)}
+                aria-current={isActive ? 'true' : undefined}
+                className={`flex h-11 shrink-0 items-center gap-2 rounded-full py-1 pr-4 pl-1 text-[14px] font-bold whitespace-nowrap transition ${
+                  isActive ? 'bg-ink text-cream shadow-card' : 'bg-paper text-ink-soft ring-1 ring-line hover:bg-sand'
+                }`}
+              >
+                <Img name={c.banner} variant="banner" sizes="36px" alt="" wrapperClassName="size-9 rounded-full" />
+                {categoryTitle(c)}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
+export function Menu() {
+  const [query, setQuery] = useState('');
+  const hits = useMemo(() => search(query), [query]);
+  const searching = query.trim().length > 0;
 
   return (
     <section id="cardapio" aria-labelledby="cardapio-title" className="relative">
@@ -88,56 +141,12 @@ export function Menu() {
           </h2>
           <p className="max-w-sm text-[15px] leading-relaxed text-muted">
             {products.length} produtos em {categories.length} categorias. Toque em um item para escolher sabores, quantidades e observações.
+            <span className="mt-1 block text-[13px]">Fotos de pizzas e esfihas são ilustrativas.</span>
           </p>
         </div>
       </div>
 
-      {/* Barra de categorias + busca (fixa) */}
-      <div
-        className={`sticky z-30 mt-8 border-y border-line/80 bg-cream/92 backdrop-blur-xl transition-[top] duration-300 ${headerHidden ? 'top-0' : 'top-[72px] md:top-20'}`}
-      >
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:px-8">
-          <div className="relative md:order-2 md:w-80">
-            <Search className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                if (e.target.value) document.getElementById('cardapio-lista')?.scrollIntoView({ block: 'start' });
-              }}
-              placeholder="Buscar pizza, sabor, esfiha, bebida…"
-              aria-label="Buscar no cardápio"
-              className="h-11 w-full rounded-full border border-line bg-paper pr-10 pl-11 text-[15px] placeholder:text-muted/70 focus:border-gold focus:ring-4 focus:ring-gold/20 focus:outline-none"
-            />
-            {query && (
-              <button type="button" onClick={() => setQuery('')} className="absolute top-1/2 right-2 grid size-8 -translate-y-1/2 place-items-center rounded-full hover:bg-sand" aria-label="Limpar busca">
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
-          <nav ref={navRef} aria-label="Categorias do cardápio" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:order-1 md:mx-0 md:flex-1 md:px-0">
-            {categories.map((c) => {
-              const isActive = !searching && active === c.id;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  data-pill={c.id}
-                  onClick={() => jump(c.slug, c.id)}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`flex h-11 shrink-0 items-center gap-2 rounded-full py-1 pr-4 pl-1 text-[14px] font-bold whitespace-nowrap transition ${
-                    isActive ? 'bg-ink text-cream shadow-card' : 'bg-paper text-ink-soft ring-1 ring-line hover:bg-sand'
-                  }`}
-                >
-                  <Img name={c.banner} variant="banner" sizes="36px" alt="" wrapperClassName="size-9 rounded-full" />
-                  {categoryTitle(c)}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
+      <CategoryBar query={query} setQuery={setQuery} />
 
       <div id="cardapio-lista" className="mx-auto max-w-7xl scroll-mt-40 px-4 pb-10 md:px-8">
         {searching ? (

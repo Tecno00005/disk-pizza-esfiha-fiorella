@@ -12,10 +12,12 @@ for (const dir of ['products', 'banners', 'logo', 'icons', 'drinks']) {
   fs.mkdirSync(out(dir), { recursive: true });
 }
 
-const photos = fs.readdirSync(src('photos')).filter((f) => f.endsWith('.jpg'));
+// Fotos guardadas em assets-src mas não usadas no site (não são publicadas).
+const UNUSED = ['forno'];
+const photos = fs.readdirSync(src('photos')).filter((f) => f.endsWith('.jpg') && !UNUSED.includes(path.basename(f, '.jpg')));
 for (const file of photos) {
   const name = path.basename(file, '.jpg');
-  const isBanner = name.startsWith('cat-') || ['hero-pepperoni', 'cheese-pull', 'forno', 'preparo-esfiha'].includes(name);
+  const isBanner = name.startsWith('cat-') || ['hero-pepperoni', 'cheese-pull', 'preparo-esfiha'].includes(name);
   const dir = isBanner ? 'banners' : 'products';
   const widths = isBanner ? [800, 1600] : [480, 960];
   for (const w of widths) {
@@ -42,14 +44,14 @@ const logo = src('logo', 'fiorella-logo-original.png');
 for (const w of [160, 320, 640]) {
   await sharp(logo).resize(w, w, { fit: 'cover' }).webp({ quality: 90 }).toFile(out('logo', `fiorella-logo-${w}.webp`));
 }
-await sharp(logo).resize(512, 512, { fit: 'cover' }).png().toFile(out('logo', 'fiorella-logo-512.png'));
 
-// Ícones: recorte centralizado do chef para favicon / apple-touch-icon
+// Ícones: recorte centralizado do chef para favicon / apple-touch-icon (PNG com paleta: ~4x menor)
+const PNG = { palette: true, quality: 92, compressionLevel: 9, effort: 10 };
 const iconCrop = { left: 70, top: 20, width: 330, height: 330 };
-await sharp(logo).extract(iconCrop).resize(180, 180).png().toFile(out('icons', 'apple-touch-icon.png'));
-await sharp(logo).extract(iconCrop).resize(64, 64).png().toFile(path.join(root, 'public', 'favicon.png'));
-await sharp(logo).extract(iconCrop).resize(192, 192).png().toFile(out('icons', 'icon-192.png'));
-await sharp(logo).extract(iconCrop).resize(512, 512).png().toFile(out('icons', 'icon-512.png'));
+await sharp(logo).extract(iconCrop).resize(180, 180).png(PNG).toFile(out('icons', 'apple-touch-icon.png'));
+await sharp(logo).extract(iconCrop).resize(64, 64).png(PNG).toFile(path.join(root, 'public', 'favicon.png'));
+await sharp(logo).extract(iconCrop).resize(192, 192).png(PNG).toFile(out('icons', 'icon-192.png'));
+await sharp(logo).extract(iconCrop).resize(512, 512).png(PNG).toFile(out('icons', 'icon-512.png'));
 
 // Open Graph 1200x630
 const ogBg = await sharp(src('photos', 'hero-pepperoni.jpg'))

@@ -1,76 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
-import { getProduct } from '../data/catalog';
 import type { Selections } from '../data/types';
-import { computeTotals, type CartItem, type Totals } from '../services/order';
-import { sanitizeSelections, validateSelections } from '../utils/pricing';
-
-const STORAGE_KEY = 'fiorella:cart:v1';
-
-type Action =
-  | { type: 'add'; item: CartItem }
-  | { type: 'replace'; key: string; item: CartItem }
-  | { type: 'qty'; key: string; quantity: number }
-  | { type: 'remove'; key: string }
-  | { type: 'clear' }
-  | { type: 'set'; items: CartItem[] };
-
-function reducer(state: CartItem[], action: Action): CartItem[] {
-  switch (action.type) {
-    case 'add': {
-      // Mesmo produto com as mesmas escolhas e observação => soma quantidade
-      const sig = signature(action.item);
-      const existing = state.find((i) => signature(i) === sig);
-      if (existing) {
-        return state.map((i) => (i === existing ? { ...i, quantity: Math.min(99, i.quantity + action.item.quantity) } : i));
-      }
-      return [...state, action.item];
-    }
-    case 'replace':
-      return state.map((i) => (i.key === action.key ? { ...action.item, key: action.key } : i));
-    case 'qty':
-      if (action.quantity <= 0) return state.filter((i) => i.key !== action.key);
-      return state.map((i) => (i.key === action.key ? { ...i, quantity: Math.min(99, action.quantity) } : i));
-    case 'remove':
-      return state.filter((i) => i.key !== action.key);
-    case 'clear':
-      return [];
-    case 'set':
-      return action.items;
-  }
-}
-
-function signature(i: CartItem) {
-  const sel = Object.keys(i.selections)
-    .sort()
-    .map((g) =>
-      `${g}:${Object.keys(i.selections[g])
-        .sort()
-        .map((o) => `${o}x${i.selections[g][o]}`)
-        .join(',')}`,
-    )
-    .join('|');
-  return `${i.productId}#${sel}#${i.note.trim()}`;
-}
-
-/** Lê o carrinho salvo, descartando itens que não existem mais ou ficaram inválidos. */
-function loadCart(): CartItem[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as CartItem[];
-    if (!Array.isArray(parsed)) return [];
-    return parsed.flatMap((i) => {
-      const product = getProduct(String(i.productId));
-      if (!product || typeof i.key !== 'string') return [];
-      const selections = sanitizeSelections(product, i.selections ?? {});
-      if (validateSelections(product, selections).length) return [];
-      const quantity = Math.max(1, Math.min(99, Math.floor(Number(i.quantity) || 1)));
-      return [{ key: i.key, productId: product.id, quantity, selections, note: String(i.note ?? '').slice(0, 280) }];
-    });
-  } catch {
-    return [];
-  }
-}
+import { cartReducer, loadCart, saveCart, STORAGE_KEY } from '../services/cart';
+import { computeTotals, type Totals } from '../services/order';
+import type { CartItem } from '../services/order';
 
 export const newKey = () =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -91,15 +23,9 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, dispatch] = useReducer(reducer, undefined, loadCart);
+  const [items, dispatch] = useReducer(cartReducer, undefined, () => loadCart());
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      /* armazenamento indisponível (modo privado) — o carrinho segue em memória */
-    }
-  }, [items]);
+  useEffect(() => saveCart(items), [items]);
 
   // Sincroniza entre abas
   useEffect(() => {

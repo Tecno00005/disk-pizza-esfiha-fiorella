@@ -70,3 +70,8 @@ export function formatStoreDateTime(date = new Date()): string {
   }).format(date);
   return `${d} - ${t}`;
 }
+
+/** Pedido pode ser enviado agora? Fora do horário, só se o bloqueio estiver desligado em config/store.ts. */
+export function ordersAllowed(date = new Date()): boolean {
+  return !store.blockOrdersWhenClosed || getStoreStatus(date).open;
+}

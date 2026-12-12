@@ -1,0 +1,40 @@
+{
+  "descricao": "Ajustes aplicados sobre o snapshot oficial (instadelivery-snapshot-2026-12-11.json) por scripts/build-catalog.mjs. Cada ajuste tem motivo e origem. O snapshot em si nunca é editado.",
+  "aprovacao": "Ajustes solicitados pelo responsável pelo projeto em 11/12/2026 (rodada de auditoria final).",
+  "adicionarOpcoes": [
+    {
+      "produtoId": 5387551,
+      "grupoId": 1198937,
+      "depoisDe": "1/2 Strogonoff de Frango",
+      "id": "ajuste-fratelo-g2s",
+      "nome": "1/2 Fratelo (Da Casa)",
+      "origemOpcaoId": 9816346,
+      "divisor": 2,
+      "motivo": "Fratelo (Da Casa) existia na Pizza Grande de 1 sabor (R$ 86,00) e na Média 2 Sabores, mas não na Grande 2 Sabores. Preço derivado pela mesma regra de todas as outras metades deste grupo (preço da Grande de 1 sabor ÷ 2): R$ 43,00. Descrição copiada da opção de origem."
+    },
+    {
+      "produtoId": 5387554,
+      "grupoId": 1198938,
+      "depoisDe": "1/3 Strogonoff de Frango",
+      "id": "ajuste-fratelo-g3s",
+      "nome": "1/3 Fratelo (Da Casa)",
+      "origemOpcaoId": 9816346,
+      "divisor": 3,
+      "motivo": "Fratelo (Da Casa) não existia na Grande 3 Sabores. Preço derivado pela mesma regra dos outros terços (preço da Grande de 1 sabor ÷ 3, arredondado ao centavo): R$ 28,67. A pizza completa com Fratelo custa R$ 86,00 (ver regra de pizza completa)."
+    }
+  ],
+  "renomearOpcoes": [
+    { "opcaoId": 9863828, "de": "Banana nevada", "para": "1/2 Banana Nevada", "motivo": "Padronização da fração (Média 2 Sabores). Receita e preço inalterados." },
+    { "opcaoId": 9863869, "de": "Banana nevada", "para": "1/2 Banana Nevada", "motivo": "Padronização da fração (Grande 2 Sabores). Receita e preço inalterados." },
+    { "opcaoId": 9863873, "de": "Banana nevada", "para": "1/3 Banana Nevada", "motivo": "Padronização da fração (Grande 3 Sabores). Receita e preço inalterados." },
+    { "opcaoId": 9863917, "de": "Banana nevada", "para": "Banana Nevada", "motivo": "Mesma grafia usada nas pizzas doces de 1 sabor. Receita e preço inalterados." }
+  ],
+  "pizzaCompleta": {
+    "regra": "Em pizzas de 2 ou 3 sabores, quando todos os sabores são escolhidos, cobra-se o preço da pizza inteira (1 sabor, mesmo tamanho) do sabor mais caro, desde que o valor da fração cadastrada seja exatamente esse preço dividido e arredondado ao centavo. Corrige totais como R$ 62,01 (3 × R$ 20,67) e R$ 57,99 (3 × R$ 19,33), que viram R$ 62,00 e R$ 58,00. Frações com preço diferente da divisão (ex.: 1/3 Siciliana, 1/2 Banana) continuam cobradas pela regra original: valor da fração × número de sabores.",
+    "fontes": {
+      "5387549": [5387548, 5395382],
+      "5387551": [5387550, 5395384],
+      "5387554": [5387550, 5395384]
+    }
+  }
+}

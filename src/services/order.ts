@@ -209,9 +209,35 @@ export function buildWhatsAppMessage(order: Order): string {
     );
   }
   L.push('', SEP, '', 'Pedido realizado pelo site oficial', store.messageTitle);
-  return L.join('\n');
+  return cleanMessageText(L.join('\n'));
 }
 
-export function whatsappUrl(message: string, phone: string = store.whatsapp): string {
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+/**
+ * Deixa o texto seguro para o WhatsApp sem perder acentos nem emojis:
+ * - normaliza em NFC (acentos compostos viram um único caractere);
+ * - remove surrogates "soltos" (ex.: emoji cortado pelo limite de caracteres de um campo),
+ *   que fariam o encodeURIComponent lançar URIError;
+ * - remove caracteres de controle invisíveis (mantém quebras de linha) e qualquer U+FFFD.
+ */
+export function cleanMessageText(text: string): string {
+  return text
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+    .normalize('NFC')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F\uFFFD]/g, '');
 }
+
+/**
+ * Link que abre a conversa com a mensagem pronta (o cliente ainda precisa tocar em "Enviar").
+ *
+ * Usa https://api.whatsapp.com/send diretamente, e NÃO https://wa.me: verificado em 11/12/2026 que o
+ * redirecionamento do wa.me troca caracteres de 4 bytes em UTF-8 (emojis como 🍕 🛒 💳) por U+FFFD (o losango com interrogação),
+ * enquanto o api.whatsapp.com/send preserva o texto (desktop, Android e iPhone). Acentos não eram afetados.
+ * O texto continua codificado com encodeURIComponent (UTF-8, percent-encoding).
+ */
+export function whatsappUrl(message: string, phone: string = store.whatsapp): string {
+  return `https://api.whatsapp.com/send/?phone=${phone}&text=${encodeURIComponent(cleanMessageText(message))}`;
+}
+
+/** Conversa sem pedido (botões “Falar no WhatsApp”). */
+export const whatsappChatUrl = (text = 'Olá! Vim pelo site da Fiorella.') => whatsappUrl(text);

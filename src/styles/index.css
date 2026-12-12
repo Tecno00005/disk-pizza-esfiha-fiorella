@@ -61,6 +61,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -80,6 +81,8 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+  /* valores em reais nunca quebram entre "R$" e o número */
+  white-space: nowrap;
 }
 
 @utility grain {
@@ -104,30 +107,38 @@
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
+/* Pizza do hero: gira devagar (só transform) e pausa fora da tela. */
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
   }
 }
-.animate-spin-slow {
-  animation: spin-slow 90s linear infinite;
-}
-
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
+/* Só em telas com mouse: no celular a rotação contínua custava recálculo de estilo a cada quadro. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .animate-spin-slow {
+    animation: spin-slow 90s linear infinite;
+    will-change: transform;
   }
 }
-.skeleton {
-  position: relative;
-  overflow: hidden;
-  background: var(--color-sand);
+[data-offscreen] .animate-spin-slow {
+  animation-play-state: paused;
 }
-.skeleton::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
-  animation: shimmer 1.4s infinite;
+
+/* Placeholder de imagem: estático (sem animação infinita, que custava recálculo de estilo a cada quadro). */
+.skeleton {
+  background: linear-gradient(135deg, var(--color-sand), #ead9bd);
+}
+
+/* Entrada suave (ver useReveal): só opacity + transform, uma única vez. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.55s var(--ease-out-soft),
+    transform 0.55s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
 }

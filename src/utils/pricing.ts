@@ -1,4 +1,4 @@
-import type { OptionGroup, Product, Selections } from '../data/types';
+import type { Option, OptionGroup, Product, Selections } from '../data/types';
 
 /**
  * Fonte única de verdade para preços. Usada pelo modal do produto, carrinho,
@@ -10,7 +10,16 @@ import type { OptionGroup, Product, Selections } from '../data/types';
  *  - grupo "highest" (pizza de 2/3 sabores): cada sabor escolhido é cobrado
  *    pelo valor do sabor MAIS CARO selecionado;
  *  - total da linha = preço do item × quantidade.
+ *
+ * Regra de pizza completa (ajuste aprovado em 11/12/2026, docs/auditoria/ajustes-catalogo.json):
+ *  com todos os sabores escolhidos, cada sabor vale o preço da pizza inteira (1 sabor, mesmo tamanho)
+ *  quando a fração cadastrada é exatamente esse preço dividido — assim 3 × R$ 20,67 = R$ 62,01
+ *  vira R$ 62,00 (preço da Grande de 1 sabor). Frações com preço próprio seguem fração × nº de sabores.
+ *  Todos os valores são centavos inteiros; nada é arredondado aqui.
  */
+
+/** Valor da pizza completa se o sabor for o mais caro: preço inteiro (quando conhecido) ou fração × nº de sabores. */
+const wholeValue = (o: Option, slices: number) => o.fullPrice ?? o.price * slices;
 
 export function groupSelectedCount(selections: Selections, groupId: string): number {
   const g = selections[groupId];
@@ -23,9 +32,9 @@ export function groupTotal(group: OptionGroup, selections: Selections): number {
   const chosen = group.options.filter((o) => (sel[o.id] ?? 0) > 0);
   if (chosen.length === 0) return 0;
   if (group.pricing === 'highest') {
-    const highest = Math.max(...chosen.map((o) => o.price));
     const qty = chosen.reduce((n, o) => n + sel[o.id], 0);
-    return highest * qty;
+    if (group.max > 1 && qty === group.max) return Math.max(...chosen.map((o) => wholeValue(o, group.max)));
+    return Math.max(...chosen.map((o) => o.price)) * qty;
   }
   return chosen.reduce((sum, o) => sum + o.price * sel[o.id], 0);
 }
@@ -38,20 +47,6 @@ export function lineTotal(product: Product, selections: Selections, quantity: nu
   return unitPrice(product, selections) * quantity;
 }
 
-/** Valor que cada opção escolhida representa no item (para detalhamento). */
-export function optionChargedPrice(group: OptionGroup, selections: Selections, optionId: string): number {
-  const sel = selections[group.id] ?? {};
-  const opt = group.options.find((o) => o.id === optionId);
-  if (!opt) return 0;
-  const qty = sel[optionId] ?? 0;
-  if (group.pricing === 'highest') {
-    const chosen = group.options.filter((o) => (sel[o.id] ?? 0) > 0);
-    const highest = Math.max(0, ...chosen.map((o) => o.price));
-    return highest * qty;
-  }
-  return opt.price * qty;
-}
-
 /** Menor preço possível do produto respeitando as quantidades mínimas e as regras de cada grupo. */
 export function fromPrice(product: Product): number {
   let total = product.basePrice;
@@ -59,9 +54,12 @@ export function fromPrice(product: Product): number {
     if (g.min <= 0) continue;
     const prices = g.options.map((o) => o.price).sort((a, b) => a - b);
     if (prices.length === 0) continue;
-    if (g.uniqueChoice) {
-      const cheapest = prices.slice(0, g.min);
-      total += g.pricing === 'highest' ? Math.max(...cheapest) * g.min : cheapest.reduce((a, b) => a + b, 0);
+    if (g.uniqueChoice && g.pricing === 'highest') {
+      // Menor "maior valor" possível entre min sabores distintos = o min-ésimo menor valor de pizza completa.
+      const values = g.options.map((o) => (g.min === g.max && g.max > 1 ? wholeValue(o, g.max) : o.price * g.min)).sort((a, b) => a - b);
+      total += values[g.min - 1];
+    } else if (g.uniqueChoice) {
+      total += prices.slice(0, g.min).reduce((a, b) => a + b, 0);
     } else {
       total += prices[0] * g.min;
     }

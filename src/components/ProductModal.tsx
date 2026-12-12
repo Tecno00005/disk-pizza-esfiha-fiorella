@@ -93,10 +93,13 @@ function ProductForm({ product }: { product: Product }) {
             <div className="aspect-[3/1] bg-sand" />
           )}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent" />
+          {product.image && product.kind !== 'drink' && (
+            <span className="absolute top-4 left-4 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-semibold text-cream">Foto ilustrativa</span>
+          )}
           <button
             type="button"
             onClick={closeProduct}
-            className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-paper/90 text-ink shadow-card backdrop-blur transition hover:bg-paper"
+            className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-paper text-ink shadow-card transition hover:bg-paper"
             aria-label="Fechar"
           >
             <X className="size-5" />
@@ -152,7 +155,7 @@ function ProductForm({ product }: { product: Product }) {
       </div>
 
       {/* Rodapé fixo */}
-      <div className="shrink-0 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur md:px-8 md:pb-5">
+      <div className="shrink-0 border-t border-line bg-paper px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-8 md:pb-5">
         <AnimatePresence>
           {showErrors && issues.length > 0 && (
             <motion.p
@@ -236,7 +239,7 @@ function GroupBlock({ product, group, value, onChange, error, shake }: GroupProp
 
   return (
     <div>
-      <div className="sticky top-0 z-10 -mx-5 flex items-center gap-3 bg-paper/95 px-5 py-3 backdrop-blur md:-mx-8 md:px-8">
+      <div className="sticky top-0 z-10 -mx-5 flex items-center gap-3 bg-paper px-5 py-3 md:-mx-8 md:px-8">
         {isPizzaMulti && <PizzaDiagram slots={group.max} filled={chosenNames} size={56} />}
         <div className="min-w-0 flex-1">
           <h4 id={`g-${group.id}`} className="text-[17px] font-bold text-ink">

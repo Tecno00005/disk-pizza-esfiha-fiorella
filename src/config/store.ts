@@ -73,8 +73,12 @@ export const store = {
   /** Retirada no balcão — DESATIVADA na plataforma anterior (take_out = 0). */
   pickupEnabled: false,
 
-  /** Se true, impede finalizar o pedido fora do horário. A plataforma anterior bloqueia. */
-  blockOrdersWhenClosed: false,
+  /**
+   * Se true, o pedido pode ser montado a qualquer hora, mas o envio pelo WhatsApp só é liberado no
+   * horário de funcionamento — mesmo comportamento da plataforma anterior. Ativado em 11/12/2026,
+   * junto com a correção do horário de quinta-feira.
+   */
+  blockOrdersWhenClosed: true,
 
   paymentMethods: [
     { id: 'dinheiro', label: 'Dinheiro', messageLabel: 'Dinheiro', description: 'Pague na entrega. Informe se precisa de troco.' },
@@ -95,13 +99,17 @@ export const store = {
     receiverCity: 'IMBITUVA',
   },
 
-  /** Horários publicados na plataforma anterior (VALIDAR quinta-feira: cadastrada 00:00–23:59). */
+  /**
+   * Horários de funcionamento (fuso de São Paulo).
+   * Quinta-feira estava cadastrada como 00:00–23:59 na plataforma anterior; corrigida para 18:30–23:00
+   * conforme confirmação do responsável em 11/12/2026.
+   */
   openingHours: [
     { day: 0, label: 'Domingo', shifts: [] },
     { day: 1, label: 'Segunda', shifts: [] },
     { day: 2, label: 'Terça', shifts: [{ open: '18:30', close: '23:00' }] },
     { day: 3, label: 'Quarta', shifts: [{ open: '18:30', close: '23:00' }] },
-    { day: 4, label: 'Quinta', shifts: [{ open: '00:00', close: '23:59' }] },
+    { day: 4, label: 'Quinta', shifts: [{ open: '18:30', close: '23:00' }] },
     { day: 5, label: 'Sexta', shifts: [{ open: '18:30', close: '23:00' }] },
     { day: 6, label: 'Sábado', shifts: [{ open: '18:00', close: '23:00' }] },
   ] satisfies OpeningHours[],

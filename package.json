@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "qa:e2e": "npm run build && node scripts/qa/e2e.mjs",
+    "qa:perf": "npm run build && node scripts/qa/scroll-perf.mjs",
+    "qa:images": "node scripts/qa/images.mjs",
+    "catalog": "node scripts/build-catalog.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
@@ -28,6 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.66.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

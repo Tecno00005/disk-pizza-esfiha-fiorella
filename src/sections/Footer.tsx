@@ -2,6 +2,7 @@ import { Logo } from '../components/Logo';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { store } from '../config/store';
 import { categories, categoryTitle } from '../data/catalog';
+import { whatsappChatUrl } from '../services/order';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -21,7 +22,7 @@ export function Footer() {
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">Momentos especiais merecem uma Fiorella. Peça pelo site e finalize pelo WhatsApp.</p>
           <a
-            href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site da Fiorella.')}`}
+            href={whatsappChatUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-[#1f8f4e] px-5 text-sm font-bold text-white transition hover:bg-[#187a42]"
@@ -63,7 +64,7 @@ export function Footer() {
             <p>{store.address.full}</p>
             <p>
               WhatsApp:{' '}
-              <a className="font-semibold text-cream hover:underline" href={`https://wa.me/${store.whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <a className="font-semibold text-cream hover:underline" href={whatsappChatUrl()} target="_blank" rel="noopener noreferrer">
                 {store.whatsappDisplay}
               </a>
             </p>

@@ -17,6 +17,13 @@ export interface Option {
   description: string;
   /** Preço em centavos */
   price: number;
+  /**
+   * Preço (centavos) da pizza inteira de 1 sabor deste sabor, no mesmo tamanho — presente só quando o valor
+   * da fração é exatamente esse preço dividido. Usado na regra de pizza completa (ver utils/pricing.ts).
+   */
+  fullPrice?: number;
+  /** Motivo de um ajuste sobre o cardápio original (docs/auditoria/ajustes-catalogo.json) */
+  adjustment?: string;
 }
 
 export interface OptionGroup {

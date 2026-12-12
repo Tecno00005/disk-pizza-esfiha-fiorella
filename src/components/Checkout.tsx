@@ -1,9 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Banknote, Bike, Check, ChevronRight, CreditCard, QrCode, Store as StoreIcon, TriangleAlert, Wallet } from 'lucide-react';
+import { ArrowLeft, Banknote, Bike, Check, ChevronRight, CreditCard, QrCode, Store as StoreIcon, Wallet } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { store, type PaymentMethodId } from '../config/store';
 import { useCart } from '../hooks/useCart';
 import { useStoreStatus } from '../hooks/useStoreStatus';
+import { ordersAllowed } from '../utils/hours';
+import { ClosedNotice } from './ClosedNotice';
 import { useUI } from '../hooks/useUI';
 import {
   buildWhatsAppMessage,
@@ -147,6 +149,8 @@ function CheckoutFlow({ onComplete }: { onComplete: (o: Order) => void }) {
   const blocked = store.blockOrdersWhenClosed && !status.open;
 
   const confirm = () => {
+    // Confere o horário no momento do clique (o status na tela é atualizado a cada minuto).
+    if (!ordersAllowed()) return;
     for (const s of [0, 1, 2]) {
       if (Object.keys(errors[s]).length) {
         go(s);
@@ -213,6 +217,7 @@ function CheckoutFlow({ onComplete }: { onComplete: (o: Order) => void }) {
         </p>
 
         <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-3 pb-6 md:px-7">
+          <ClosedNotice className="mb-4" />
           <AnimatePresence mode="wait" custom={dir} initial={false}>
             <motion.div
               key={step}
@@ -458,15 +463,6 @@ function CheckoutFlow({ onComplete }: { onComplete: (o: Order) => void }) {
               {step === 3 && (
                 <div className="space-y-5">
                   <h3 className="font-display-tight text-2xl font-semibold">Confira seu pedido</h3>
-                  {!status.open && (
-                    <div className="flex gap-3 rounded-2xl bg-gold-soft p-4 text-sm text-wine-deep" role="status">
-                      <TriangleAlert className="size-5 shrink-0" aria-hidden="true" />
-                      <p>
-                        <strong>Estamos fechados agora</strong> ({status.label.replace('Fechado · ', '')}).{' '}
-                        {blocked ? 'Volte no horário de funcionamento para enviar o pedido.' : 'Você pode enviar o pedido; ele será respondido no horário de funcionamento.'}
-                      </p>
-                    </div>
-                  )}
                   <ReviewBlock title="Cliente" onEdit={() => go(0)}>
                     <p>{draft.customer.name}</p>
                     <p className="text-muted">{draft.customer.phone}</p>
@@ -504,7 +500,18 @@ function CheckoutFlow({ onComplete }: { onComplete: (o: Order) => void }) {
         </div>
 
         {/* Ações */}
-        <div className="flex shrink-0 items-center gap-3 border-t border-line bg-paper px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-7 md:pb-5">
+        <div className="shrink-0 border-t border-line bg-paper px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-7 md:pb-5">
+          {/* Total sempre visível no celular (no desktop está no resumo ao lado) */}
+          <p className="mb-2.5 flex items-end justify-between gap-3 md:hidden">
+            <span className="leading-tight">
+              <span className="block text-[14px] font-bold text-ink">Total do pedido</span>
+              <span className="block text-[12px] text-muted">
+                Itens <span className="tabular">{formatMoney(totals.subtotal)}</span> + entrega <span className="tabular">{formatMoney(totals.deliveryFee)}</span>
+              </span>
+            </span>
+            <strong className="tabular font-display-tight text-[22px] leading-none font-semibold text-ink">{formatMoney(totals.total)}</strong>
+          </p>
+          <div className="flex items-center gap-3">
           {step > 0 && (
             <button type="button" onClick={() => go(step - 1)} className="grid size-[52px] shrink-0 place-items-center rounded-full bg-sand transition hover:bg-line" aria-label="Voltar">
               <ArrowLeft className="size-5" />
@@ -523,14 +530,17 @@ function CheckoutFlow({ onComplete }: { onComplete: (o: Order) => void }) {
               type="button"
               onClick={confirm}
               disabled={blocked || sending}
-              className="flex h-[52px] flex-1 items-center justify-between gap-2 rounded-full bg-[#1f8f4e] pr-5 pl-6 text-[16px] font-bold text-white shadow-[0_14px_30px_-14px_#1f8f4e] transition hover:bg-[#187a42] disabled:opacity-50"
+              aria-label={`${blocked ? 'Envio liberado na abertura' : 'Confirmar pedido'}, total ${formatMoney(totals.total)}`}
+              className="flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-5 text-[16px] font-bold whitespace-nowrap text-white shadow-[0_10px_24px_-12px_#1f8f4e] transition hover:bg-[#187a42] disabled:cursor-not-allowed disabled:bg-muted disabled:shadow-none md:justify-between md:pl-6"
             >
-              <span className="flex items-center gap-2">
-                <WhatsAppIcon className="size-5" /> Confirmar pedido
+              <span className="flex min-w-0 items-center gap-2">
+                <WhatsAppIcon className="size-5 shrink-0" />
+                <span className="truncate">{blocked ? 'Envio liberado na abertura' : 'Confirmar pedido'}</span>
               </span>
-              <span className="tabular">{formatMoney(totals.total)}</span>
+              <span className="tabular hidden md:inline">{formatMoney(totals.total)}</span>
             </button>
           )}
+          </div>
         </div>
       </div>
 

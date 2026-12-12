@@ -1,5 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por scripts/build-catalog.mjs
 // Fonte: docs/auditoria/instadelivery-snapshot-2026-12-11.json (cardápio oficial publicado no InstaDelivery)
+// Ajustes aprovados e rastreáveis: docs/auditoria/ajustes-catalogo.json
 // Valores monetários em centavos. Não edite à mão: ajuste o snapshot ou src/data/catalog.ts.
 import type { Category, Product } from './types';
 
@@ -704,223 +705,260 @@ export const products: Product[] = [
             "id": "9807395",
             "name": "1/2 Peruana",
             "description": "Mussarela, atum, ervilha, cebola e azeitona.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807396",
             "name": "1/2 Atum",
             "description": "Mussarela, atum, cebola, azeitona e orégano.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 4800
           },
           {
             "id": "9807397",
             "name": "1/2 Estilo do Chefe",
             "description": "Mussarela, molho de pimenta, lombo, cheddar e pimentão.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807398",
             "name": "1/2 Siciliana",
             "description": "Mussarela, champignon, bacon, cheddar e orégano.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807399",
             "name": "1/2 Moda Caipira",
             "description": "Mussarela, milho, frango, tomate e orégano.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 4800
           },
           {
             "id": "9807400",
             "name": "1/2 Alho e Óleo",
             "description": "Mussarela, alho, óleo, orégano e azeitona.",
-            "price": 2250
+            "price": 2250,
+            "fullPrice": 4500
           },
           {
             "id": "9807401",
             "name": "1/2 Lombo com Cheddar",
             "description": "Mussarela, lombo, cheddar e orégano.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807402",
             "name": "1/2 À Moda",
             "description": "Mussarela, presunto, ovos, calabresa e palmito.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807403",
             "name": "1/2 Inglesa",
             "description": "Mussarela, calabresa, palmito, cebola, milho e ervilha.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807404",
             "name": "1/2 Paulista",
             "description": "Mussarela, milho, palmito, ervilha, tomate e champignon.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807405",
             "name": "1/2 Vegetariana",
             "description": "Mussarela, palmito, milho, ervilha, tomate e orégano.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 4800
           },
           {
             "id": "9807406",
             "name": "1/2 Tivoli",
             "description": "Mussarela, presunto, milho, tomate, cebola, ovos e manjericão.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807407",
             "name": "1/2 Americana",
             "description": "Mussarela, rodelas de tomate, calabresa, bacon e cebola.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807408",
             "name": "1/2 Romana",
             "description": "Mussarela, tomate, parmesão e orégano.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807409",
             "name": "1/2 Magnífica",
             "description": "Mussarela, tomate, bacon, ovos, parmesão e catupiry.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807410",
             "name": "1/2 Queijo",
             "description": "Mussarela, molho de tomate, orégano e azeitona.",
-            "price": 2100
+            "price": 2100,
+            "fullPrice": 4200
           },
           {
             "id": "9807411",
             "name": "1/2 Queijo Crocante",
             "description": "Mussarela, molho de tomate, batata palha e orégano.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807412",
             "name": "1/2 3 Queijos",
             "description": "Mussarela, catupiry, provolone, orégano e azeitona.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807413",
             "name": "1/2 4 Queijos",
             "description": "Mussarela, catupiry, provolone, parmesão e orégano.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807414",
             "name": "1/2 6 Queijos",
             "description": "Mussarela, catupiry, provolone, parmesão, cheddar e gorgonzola.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807415",
             "name": "1/2 Baiana",
             "description": "Mussarela, calabresa, ovos, cebola, pimenta calabresa e orégano.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 4800
           },
           {
             "id": "9807416",
             "name": "1/2 Calabresa",
             "description": "Mussarela, calabresa fatiada, cebola e orégano.",
-            "price": 2100
+            "price": 2100,
+            "fullPrice": 4200
           },
           {
             "id": "9807417",
             "name": "1/2 Calabresa com Cheddar",
             "description": "Mussarela, calabresa fatiada e cheddar.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807418",
             "name": "1/2 Calabresa com Catupiry",
             "description": "Mussarela, calabresa fatiada e catupiry.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807419",
             "name": "1/2 Presunto",
             "description": "Mussarela, presunto, ervilha e orégano.",
-            "price": 1900
+            "price": 1900,
+            "fullPrice": 3800
           },
           {
             "id": "9807420",
             "name": "1/2 Marguerita",
             "description": "Mussarela, presunto, tomate, parmesão e manjericão.",
-            "price": 2100
+            "price": 2100,
+            "fullPrice": 4200
           },
           {
             "id": "9807421",
             "name": "1/2 Eldourado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807422",
             "name": "1/2 Portuguesa",
             "description": "Mussarela, presunto, ovos, cebola e azeitona.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807423",
             "name": "1/2 Portuguesa Especial",
             "description": "Mussarela, presunto, ovos, ervilha, palmito e catupiry.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807424",
             "name": "1/2 Tropical",
             "description": "Mussarela, presunto, calabresa, palmito e orégano.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807425",
             "name": "1/2 Frango",
             "description": "Mussarela, frango e orégano.",
-            "price": 2100
+            "price": 2100,
+            "fullPrice": 4200
           },
           {
             "id": "9807426",
             "name": "1/2 Frango com Cheddar",
             "description": "Mussarela, frango, cheddar e orégano.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807427",
             "name": "1/2 Frango com Catupiry",
             "description": "Mussarela, frango, catupiry e orégano.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807428",
             "name": "1/2 Frango Cremoso",
             "description": "Mussarela, frango, requeijão e orégano.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807429",
             "name": "1/2 Frango com Bacon",
             "description": "Mussarela, frango, bacon, orégano e azeitona.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807430",
             "name": "1/2 Preferida",
             "description": "Mussarela, bacon, tomate, catupiry e parmesão.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807431",
             "name": "1/2 Bacon",
             "description": "Mussarela, bacon, orégano e azeitona.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807432",
@@ -932,61 +970,71 @@ export const products: Product[] = [
             "id": "9807433",
             "name": "1/2 Bacon com Ovos",
             "description": "Mussarela, bacon, ovos e orégano.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 4800
           },
           {
             "id": "9807434",
             "name": "1/2 Pizzaíolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807435",
             "name": "1/2 Francesa",
             "description": "Mussarela, palmito, ervilha, ovos, cebola e orégano.",
-            "price": 2300
+            "price": 2300,
+            "fullPrice": 4600
           },
           {
             "id": "9807436",
             "name": "1/2 Cracóvia",
             "description": "Mussarela, cracóvia, ovos, bacon, palmito e cheddar.",
-            "price": 2600
+            "price": 2600,
+            "fullPrice": 5200
           },
           {
             "id": "9807437",
             "name": "1/2 Strogonoff de Carne",
             "description": "Mussarela, strogonoff de carne e batata palha.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807438",
             "name": "1/2 Strogonoff de Frango",
             "description": "Mussarela, strogonoff de frango e orégano.",
-            "price": 2800
+            "price": 2800,
+            "fullPrice": 5600
           },
           {
             "id": "9807439",
             "name": "1/2 Fratelo (Da Casa)",
             "description": "Mussarela, mignon em cubos acebolado, cheddar e molho barbecue.",
-            "price": 3800
+            "price": 3800,
+            "fullPrice": 7600
           },
           {
             "id": "9807440",
             "name": "1/2 Pizza Fiorella",
             "description": "Mussarela, frango, bacon, catupiry e batata palha.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807441",
             "name": "1/2 Lamontanha",
             "description": "Mussarela, presunto, milho, ervilha, bacon, calabresa, catupiry e batata palha.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807442",
             "name": "1/2 Nova Lamontanha",
             "description": "Mussarela, presunto, milho, ervilha, tomate, frango, calabresa, bacon e cheddar.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807443",
@@ -1014,9 +1062,10 @@ export const products: Product[] = [
           },
           {
             "id": "9863828",
-            "name": "Banana nevada",
+            "name": "1/2 Banana Nevada",
             "description": "Mussarela, banana, chocolate branco",
-            "price": 2800
+            "price": 2800,
+            "adjustment": "Padronização da fração (Média 2 Sabores). Receita e preço inalterados."
           }
         ]
       }
@@ -1049,313 +1098,374 @@ export const products: Product[] = [
             "id": "9807447",
             "name": "1/2 Peruana",
             "description": "Mussarela, atum, ervilha, cebola e azeitona.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807448",
             "name": "1/2 Atum",
             "description": "Mussarela, atum, cebola, azeitona e orégano.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807449",
             "name": "1/2 Estilo do Chefe",
             "description": "Mussarela, molho de pimenta, lombo, cheddar e pimentão.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807450",
             "name": "1/2 Siciliana",
             "description": "Mussarela, champignon, bacon, cheddar e orégano.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807451",
             "name": "1/2 Moda Caipira",
             "description": "Mussarela, milho, frango, tomate e orégano.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807452",
             "name": "1/2 Alho e Óleo",
             "description": "Mussarela, alho, óleo, orégano e azeitona.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807453",
             "name": "1/2 Lombo com Cheddar",
             "description": "Mussarela, lombo, cheddar e orégano.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807454",
             "name": "1/2 À Moda",
             "description": "Mussarela, presunto, ovos, calabresa e palmito.",
-            "price": 3200
+            "price": 3200,
+            "fullPrice": 6400
           },
           {
             "id": "9807455",
             "name": "1/2 Inglesa",
             "description": "Mussarela, calabresa, palmito, cebola, milho e ervilha.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807456",
             "name": "1/2 Paulista",
             "description": "Mussarela, milho, palmito, ervilha, tomate e champignon.",
-            "price": 3200
+            "price": 3200,
+            "fullPrice": 6400
           },
           {
             "id": "9807457",
             "name": "1/2 Vegetariana",
             "description": "Mussarela, palmito, milho, ervilha, tomate e orégano.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807458",
             "name": "1/2 Tivoli",
             "description": "Mussarela, presunto, milho, tomate, cebola, ovos e manjericão.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807459",
             "name": "1/2 Americana",
             "description": "Mussarela, rodelas de tomate, calabresa, bacon e cebola.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807460",
             "name": "1/2 Romana",
             "description": "Mussarela, tomate, parmesão e orégano.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807461",
             "name": "1/2 Magnífica",
             "description": "Mussarela, tomate, bacon, ovos, parmesão e catupiry.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807462",
             "name": "1/2 Queijo",
             "description": "Mussarela, molho de tomate, orégano e azeitona.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807463",
             "name": "1/2 Queijo Crocante",
             "description": "Mussarela, molho de tomate, batata palha e orégano.",
-            "price": 3200
+            "price": 3200,
+            "fullPrice": 6400
           },
           {
             "id": "9807464",
             "name": "1/2 3 Queijos",
             "description": "Mussarela, catupiry, provolone, orégano e azeitona.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807465",
             "name": "1/2 4 Queijos",
             "description": "Mussarela, catupiry, provolone, parmesão e orégano.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807466",
             "name": "1/2 6 Queijos",
             "description": "Mussarela, catupiry, provolone, parmesão, cheddar e gorgonzola.",
-            "price": 3600
+            "price": 3600,
+            "fullPrice": 7200
           },
           {
             "id": "9807467",
             "name": "1/2 Baiana",
             "description": "Mussarela, calabresa, ovos, cebola, pimenta calabresa e orégano.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807468",
             "name": "1/2 Calabresa",
             "description": "Mussarela, calabresa fatiada, cebola e orégano.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807469",
             "name": "1/2 Calabresa com Cheddar",
             "description": "Mussarela, calabresa fatiada e cheddar.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807470",
             "name": "1/2 Calabresa com Catupiry",
             "description": "Mussarela, calabresa fatiada e catupiry.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807471",
             "name": "1/2 Presunto",
             "description": "Mussarela, presunto, ervilha e orégano.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807472",
             "name": "1/2 Marguerita",
             "description": "Mussarela, presunto, tomate, parmesão e manjericão.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807473",
             "name": "1/2 Eldourado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807474",
             "name": "1/2 Portuguesa",
             "description": "Mussarela, presunto, ovos, cebola e azeitona.",
-            "price": 3100
+            "price": 3100,
+            "fullPrice": 6200
           },
           {
             "id": "9807475",
             "name": "1/2 Portuguesa Especial",
             "description": "Mussarela, presunto, ovos, ervilha, palmito e catupiry.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807476",
             "name": "1/2 Tropical",
             "description": "Mussarela, presunto, calabresa, palmito e orégano.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807477",
             "name": "1/2 Frango",
             "description": "Mussarela, frango e orégano.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807478",
             "name": "1/2 Frango com Cheddar",
             "description": "Mussarela, frango, cheddar e orégano.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807479",
             "name": "1/2 Frango com Catupiry",
             "description": "Mussarela, frango, catupiry e orégano.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807480",
             "name": "1/2 Frango Cremoso",
             "description": "Mussarela, frango, requeijão e orégano.",
-            "price": 3600
+            "price": 3600,
+            "fullPrice": 7200
           },
           {
             "id": "9807481",
             "name": "1/2 Frango com Bacon",
             "description": "Mussarela, frango, bacon, orégano e azeitona.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807482",
             "name": "1/2 Preferida",
             "description": "Mussarela, bacon, tomate, catupiry e parmesão.",
-            "price": 3600
+            "price": 3600,
+            "fullPrice": 7200
           },
           {
             "id": "9807483",
             "name": "1/2 Bacon",
             "description": "Mussarela, bacon, orégano e azeitona.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807484",
             "name": "1/2 Xizi",
             "description": "Mussarela, bacon, catupiry e batata palha.",
-            "price": 3600
+            "price": 3600,
+            "fullPrice": 7200
           },
           {
             "id": "9807485",
             "name": "1/2 Bacon com Ovos",
             "description": "Mussarela, bacon, ovos e orégano.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807486",
             "name": "1/2 Pizzaíolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807487",
             "name": "1/2 Francesa",
             "description": "Mussarela, palmito, ervilha, ovos, cebola e orégano.",
-            "price": 2900
+            "price": 2900,
+            "fullPrice": 5800
           },
           {
             "id": "9807488",
             "name": "1/2 Cracóvia",
             "description": "Mussarela, cracóvia, ovos, bacon, palmito e cheddar.",
-            "price": 3400
+            "price": 3400,
+            "fullPrice": 6800
           },
           {
             "id": "9807489",
             "name": "1/2 Strogonoff de Carne",
             "description": "Mussarela, strogonoff de carne e batata palha.",
-            "price": 3800
+            "price": 3800,
+            "fullPrice": 7600
           },
           {
             "id": "9807490",
             "name": "1/2 Strogonoff de Frango",
             "description": "Mussarela, strogonoff de frango e orégano.",
-            "price": 3700
+            "price": 3700,
+            "fullPrice": 7400
+          },
+          {
+            "id": "ajuste-fratelo-g2s",
+            "name": "1/2 Fratelo (Da Casa)",
+            "description": "Mussarela, mignon em cubos acebolado, cheddar e molho barbecue.",
+            "price": 4300,
+            "adjustment": "Fratelo (Da Casa) existia na Pizza Grande de 1 sabor (R$ 86,00) e na Média 2 Sabores, mas não na Grande 2 Sabores. Preço derivado pela mesma regra de todas as outras metades deste grupo (preço da Grande de 1 sabor ÷ 2): R$ 43,00. Descrição copiada da opção de origem.",
+            "fullPrice": 8600
           },
           {
             "id": "9807492",
             "name": "1/2 Pizza Fiorella",
             "description": "Mussarela, frango, bacon, catupiry e batata palha.",
-            "price": 3600
+            "price": 3600,
+            "fullPrice": 7200
           },
           {
             "id": "9807493",
             "name": "1/2 Lamontanha",
             "description": "Mussarela, presunto, milho, ervilha, bacon, calabresa, catupiry e batata palha.",
-            "price": 3800
+            "price": 3800,
+            "fullPrice": 7600
           },
           {
             "id": "9807494",
             "name": "1/2 Nova Lamontanha",
             "description": "Mussarela, presunto, milho, ervilha, tomate, frango, calabresa, bacon e cheddar.",
-            "price": 3800
+            "price": 3800,
+            "fullPrice": 7600
           },
           {
             "id": "9807495",
             "name": "1/2 Brigadeiro",
             "description": "Mussarela, chocolate, granulado e leite condensado.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807496",
             "name": "1/2 Prestígio",
             "description": "Mussarela, chocolate, coco e leite condensado.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807497",
             "name": "1/2 Banana",
             "description": "Mussarela, banana, canela e leite condensado.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9807498",
             "name": "1/2 Crocante",
             "description": "Mussarela, amendoim, chocolate e leite condensado.",
-            "price": 3300
+            "price": 3300,
+            "fullPrice": 6600
           },
           {
             "id": "9863869",
-            "name": "Banana nevada",
+            "name": "1/2 Banana Nevada",
             "description": "Mussarela, banana, chocolate branco",
-            "price": 3300
+            "price": 3300,
+            "adjustment": "Padronização da fração (Grande 2 Sabores). Receita e preço inalterados.",
+            "fullPrice": 6600
           }
         ]
       }
@@ -1388,19 +1498,22 @@ export const products: Product[] = [
             "id": "9807499",
             "name": "1/3 Peruana",
             "description": "Mussarela, atum, ervilha, cebola e azeitona.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807500",
             "name": "1/3 Atum",
             "description": "Mussarela, atum, cebola, azeitona e orégano.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807501",
             "name": "1/3 Estilo do Chefe",
             "description": "Mussarela, molho de pimenta, lombo, cheddar e pimentão.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807502",
@@ -1412,115 +1525,134 @@ export const products: Product[] = [
             "id": "9807503",
             "name": "1/3 Moda Caipira",
             "description": "Mussarela, milho, frango, tomate e orégano.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807504",
             "name": "1/3 Alho e Óleo",
             "description": "Mussarela, alho, óleo, orégano e azeitona.",
-            "price": 1933
+            "price": 1933,
+            "fullPrice": 5800
           },
           {
             "id": "9807505",
             "name": "1/3 Lombo com Cheddar",
             "description": "Mussarela, lombo, cheddar e orégano.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807506",
             "name": "1/3 À Moda",
             "description": "Mussarela, presunto, ovos, calabresa e palmito.",
-            "price": 2133
+            "price": 2133,
+            "fullPrice": 6400
           },
           {
             "id": "9807507",
             "name": "1/3 Inglesa",
             "description": "Mussarela, calabresa, palmito, cebola, milho e ervilha.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807508",
             "name": "1/3 Paulista",
             "description": "Mussarela, milho, palmito, ervilha, tomate e champignon.",
-            "price": 2133
+            "price": 2133,
+            "fullPrice": 6400
           },
           {
             "id": "9807509",
             "name": "1/3 Vegetariana",
             "description": "Mussarela, palmito, milho, ervilha, tomate e orégano.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807510",
             "name": "1/3 Tivoli",
             "description": "Mussarela, presunto, milho, tomate, cebola, ovos e manjericão.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807511",
             "name": "1/3 Americana",
             "description": "Mussarela, rodelas de tomate, calabresa, bacon e cebola.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807512",
             "name": "1/3 Romana",
             "description": "Mussarela, tomate, parmesão e orégano.",
-            "price": 1933
+            "price": 1933,
+            "fullPrice": 5800
           },
           {
             "id": "9807513",
             "name": "1/3 Magnífica",
             "description": "Mussarela, tomate, bacon, ovos, parmesão e catupiry.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807514",
             "name": "1/3 Queijo",
             "description": "Mussarela, molho de tomate, orégano e azeitona.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807515",
             "name": "1/3 Queijo Crocante",
             "description": "Mussarela, molho de tomate, batata palha e orégano.",
-            "price": 2133
+            "price": 2133,
+            "fullPrice": 6400
           },
           {
             "id": "9807516",
             "name": "1/3 3 Queijos",
             "description": "Mussarela, catupiry, provolone, orégano e azeitona.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807517",
             "name": "1/3 4 Queijos",
             "description": "Mussarela, catupiry, provolone, parmesão e orégano.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807518",
             "name": "1/3 6 Queijos",
             "description": "Mussarela, catupiry, provolone, parmesão, cheddar e gorgonzola.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 7200
           },
           {
             "id": "9807519",
             "name": "1/3 Baiana",
             "description": "Mussarela, calabresa, ovos, cebola, pimenta calabresa e orégano.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807520",
             "name": "1/3 Calabresa",
             "description": "Mussarela, calabresa fatiada, cebola e orégano.",
-            "price": 1933
+            "price": 1933,
+            "fullPrice": 5800
           },
           {
             "id": "9807521",
             "name": "1/3 Calabresa com Cheddar",
             "description": "Mussarela, calabresa fatiada e cheddar.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807522",
@@ -1532,169 +1664,206 @@ export const products: Product[] = [
             "id": "9807523",
             "name": "1/3 Presunto",
             "description": "Mussarela, presunto, ervilha e orégano.",
-            "price": 1933
+            "price": 1933,
+            "fullPrice": 5800
           },
           {
             "id": "9807524",
             "name": "1/3 Marguerita",
             "description": "Mussarela, presunto, tomate, parmesão e manjericão.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807525",
             "name": "1/3 Eldourado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807526",
             "name": "1/3 Portuguesa",
             "description": "Mussarela, presunto, ovos, cebola e azeitona.",
-            "price": 2067
+            "price": 2067,
+            "fullPrice": 6200
           },
           {
             "id": "9807527",
             "name": "1/3 Portuguesa Especial",
             "description": "Mussarela, presunto, ovos, ervilha, palmito e catupiry.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807528",
             "name": "1/3 Tropical",
             "description": "Mussarela, presunto, calabresa, palmito e orégano.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807529",
             "name": "1/3 Frango",
             "description": "Mussarela, frango e orégano.",
-            "price": 1933
+            "price": 1933,
+            "fullPrice": 5800
           },
           {
             "id": "9807530",
             "name": "1/3 Frango com Cheddar",
             "description": "Mussarela, frango, cheddar e orégano.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807531",
             "name": "1/3 Frango com Catupiry",
             "description": "Mussarela, frango, catupiry e orégano.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807532",
             "name": "1/3 Frango Cremoso",
             "description": "Mussarela, frango, requeijão e orégano.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 7200
           },
           {
             "id": "9807533",
             "name": "1/3 Frango com Bacon",
             "description": "Mussarela, frango, bacon, orégano e azeitona.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807534",
             "name": "1/3 Preferida",
             "description": "Mussarela, bacon, tomate, catupiry e parmesão.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 7200
           },
           {
             "id": "9807535",
             "name": "1/3 Bacon",
             "description": "Mussarela, bacon, orégano e azeitona.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807536",
             "name": "1/3 Xizi",
             "description": "Mussarela, bacon, catupiry e batata palha.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 7200
           },
           {
             "id": "9807537",
             "name": "1/3 Bacon com Ovos",
             "description": "Mussarela, bacon, ovos e orégano.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807538",
             "name": "1/3 Pizzaíolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807539",
             "name": "1/3 Francesa",
             "description": "Mussarela, palmito, ervilha, ovos, cebola e orégano.",
-            "price": 1933
+            "price": 1933,
+            "fullPrice": 5800
           },
           {
             "id": "9807540",
             "name": "1/3 Cracóvia",
             "description": "Mussarela, cracóvia, ovos, bacon, palmito e cheddar.",
-            "price": 2267
+            "price": 2267,
+            "fullPrice": 6800
           },
           {
             "id": "9807541",
             "name": "1/3 Strogonoff de Carne",
             "description": "Mussarela, strogonoff de carne e batata palha.",
-            "price": 2533
+            "price": 2533,
+            "fullPrice": 7600
           },
           {
             "id": "9807542",
             "name": "1/3 Strogonoff de Frango",
             "description": "Mussarela, strogonoff de frango e orégano.",
-            "price": 2467
+            "price": 2467,
+            "fullPrice": 7400
+          },
+          {
+            "id": "ajuste-fratelo-g3s",
+            "name": "1/3 Fratelo (Da Casa)",
+            "description": "Mussarela, mignon em cubos acebolado, cheddar e molho barbecue.",
+            "price": 2867,
+            "adjustment": "Fratelo (Da Casa) não existia na Grande 3 Sabores. Preço derivado pela mesma regra dos outros terços (preço da Grande de 1 sabor ÷ 3, arredondado ao centavo): R$ 28,67. A pizza completa com Fratelo custa R$ 86,00 (ver regra de pizza completa).",
+            "fullPrice": 8600
           },
           {
             "id": "9807544",
             "name": "1/3 Pizza Fiorella",
             "description": "Mussarela, frango, bacon, catupiry e batata palha.",
-            "price": 2400
+            "price": 2400,
+            "fullPrice": 7200
           },
           {
             "id": "9807545",
             "name": "1/3 Lamontanha",
             "description": "Mussarela, presunto, milho, ervilha, bacon, calabresa, catupiry e batata palha.",
-            "price": 2533
+            "price": 2533,
+            "fullPrice": 7600
           },
           {
             "id": "9807546",
             "name": "1/3 Nova Lamontanha",
             "description": "Mussarela, presunto, milho, ervilha, tomate, frango, calabresa, bacon e cheddar.",
-            "price": 2533
+            "price": 2533,
+            "fullPrice": 7600
           },
           {
             "id": "9807547",
             "name": "1/3 Brigadeiro",
             "description": "Mussarela, chocolate, granulado e leite condensado.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807548",
             "name": "1/3 Prestígio",
             "description": "Mussarela, chocolate, coco e leite condensado.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807549",
             "name": "1/3 Banana",
             "description": "Mussarela, banana, canela e leite condensado.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9807550",
             "name": "1/3 Crocante",
             "description": "Mussarela, amendoim, chocolate e leite condensado.",
-            "price": 2200
+            "price": 2200,
+            "fullPrice": 6600
           },
           {
             "id": "9863873",
-            "name": "Banana nevada",
+            "name": "1/3 Banana Nevada",
             "description": "Mussarela, banana, chocolate branco",
-            "price": 2200
+            "price": 2200,
+            "adjustment": "Padronização da fração (Grande 3 Sabores). Receita e preço inalterados.",
+            "fullPrice": 6600
           }
         ]
       }
@@ -2248,9 +2417,10 @@ export const products: Product[] = [
           },
           {
             "id": "9863917",
-            "name": "Banana nevada",
+            "name": "Banana Nevada",
             "description": "Mussarela banana, chocolate branco",
-            "price": 600
+            "price": 600,
+            "adjustment": "Mesma grafia usada nas pizzas doces de 1 sabor. Receita e preço inalterados."
           }
         ]
       }
