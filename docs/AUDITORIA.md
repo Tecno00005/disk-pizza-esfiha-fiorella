@@ -71,7 +71,8 @@ Bordas recheadas, adicionais, combos, promoções ativas, produtos "mais vendido
 | Endereço | R. Maria Carvalho, 257 - Imbituva/PR |
 | WhatsApp (botão do site) | (42) 99971-1898 — `wa.me/5542999711898` |
 | Telefone cadastrado | (42) 99165-7562 |
-| Tempo de entrega | 40 min (retirada: 40 min) |
+| Tempo de entrega (cadastro original) | 40 min (retirada: 40 min) |
+| Tempo de entrega (novo site) | **40 a 60 min** (informado pelo proprietário em 12/12/2026) |
 | Taxa de entrega | **Taxa fixa R$ 7,00** (`fee_type = 7`); sem tabela de bairros |
 | Cidades atendidas | Imbituva (nenhuma lista adicional cadastrada) |
 | Retirada no balcão | **Desativada** (`take_out = 0`) |

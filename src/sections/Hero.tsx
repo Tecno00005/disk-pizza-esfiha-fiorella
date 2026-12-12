@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Bike, Star, Timer } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { store } from '../config/store';
+import { deliveryTime, store } from '../config/store';
 import { asset } from '../components/Img';
 import { formatMoney } from '../utils/money';
 import { useStoreStatus } from '../hooks/useStoreStatus';
@@ -97,19 +97,19 @@ export function Hero() {
               <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-cream/55 uppercase">
                 <Star className="size-3.5" aria-hidden="true" /> Avaliação
               </dt>
-              <dd className="mt-1 font-display-tight text-2xl font-semibold">{store.rating.toFixed(1)}</dd>
+              <dd className="mt-1 font-display-tight text-xl font-semibold whitespace-nowrap sm:text-2xl">{store.rating.toFixed(1)}</dd>
             </div>
             <div>
               <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-cream/55 uppercase">
                 <Timer className="size-3.5" aria-hidden="true" /> Entrega
               </dt>
-              <dd className="mt-1 font-display-tight text-2xl font-semibold">~{store.estimatedDeliveryMinutes} min</dd>
+              <dd className="mt-1 font-display-tight text-xl font-semibold whitespace-nowrap sm:text-2xl">{deliveryTime.short}</dd>
             </div>
             <div>
               <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-cream/55 uppercase">
                 <Bike className="size-3.5" aria-hidden="true" /> Taxa
               </dt>
-              <dd className="mt-1 font-display-tight text-2xl font-semibold">{formatMoney(store.delivery.fixedFee)}</dd>
+              <dd className="mt-1 font-display-tight text-xl font-semibold whitespace-nowrap sm:text-2xl">{formatMoney(store.delivery.fixedFee)}</dd>
             </div>
           </motion.dl>
         </div>

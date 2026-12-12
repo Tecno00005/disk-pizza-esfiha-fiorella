@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Banknote, Bike, Check, ChevronRight, CreditCard, QrCode, Store as StoreIcon, Wallet } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { store, type PaymentMethodId } from '../config/store';
+import { deliveryTime, store, type PaymentMethodId } from '../config/store';
 import { useCart } from '../hooks/useCart';
 import { useStoreStatus } from '../hooks/useStoreStatus';
 import { ordersAllowed } from '../utils/hours';
@@ -278,7 +278,7 @@ function CheckoutFlow({ onComplete }: { onComplete: (o: Order) => void }) {
                       onClick={() => setDelivery({ method: 'delivery' })}
                       icon={<Bike className="size-5" aria-hidden="true" />}
                       title="Entrega em domicílio"
-                      subtitle={`${formatMoney(store.delivery.fixedFee)} · ~${store.estimatedDeliveryMinutes} min`}
+                      subtitle={`${formatMoney(store.delivery.fixedFee)} · ${deliveryTime.short}`}
                     />
                     {store.pickupEnabled ? (
                       <ChoiceCard

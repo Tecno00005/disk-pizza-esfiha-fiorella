@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { Clock3, CreditCard, PieChart, Sparkles } from 'lucide-react';
 import { Img } from '../components/Img';
 import { useReveal } from '../hooks/useReveal';
-import { store } from '../config/store';
+import { deliveryTime, store } from '../config/store';
 import { products } from '../data/catalog';
 
 const esfihaFlavors = products.filter((p) => p.kind === 'esfiha').reduce((n, p) => n + p.groups.reduce((m, g) => m + g.options.length, 0), 0);
@@ -10,7 +10,7 @@ const esfihaFlavors = products.filter((p) => p.kind === 'esfiha').reduce((n, p) 
 const features = [
   { icon: PieChart, title: 'Até 3 sabores', text: 'Média ou grande com 2 sabores; grande com até 3. Salgados ou doces.' },
   { icon: Sparkles, title: `${esfihaFlavors} sabores de esfiha`, text: 'Salgadas e doces — monte a sua combinação.' },
-  { icon: Clock3, title: `~${store.estimatedDeliveryMinutes} minutos`, text: `Tempo médio de entrega em ${store.address.city}.` },
+  { icon: Clock3, title: deliveryTime.long, text: `Tempo médio de entrega em ${store.address.city}.` },
   { icon: CreditCard, title: 'Pague na entrega', text: 'Dinheiro, Pix ou cartão na maquininha.' },
 ];
 

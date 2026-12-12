@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bike, Pencil, ShoppingBag, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { store } from '../config/store';
+import { deliveryTime, store } from '../config/store';
 import { getProduct } from '../data/catalog';
 import { useCart } from '../hooks/useCart';
 import { useUI } from '../hooks/useUI';
@@ -47,7 +47,7 @@ export function CartDrawer() {
         <>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4 md:px-7">
             <p className="mb-3 flex items-center gap-2 text-sm text-muted">
-              <Bike className="size-4" aria-hidden="true" /> Entrega em {store.delivery.city} · ~{store.estimatedDeliveryMinutes} min
+              <Bike className="size-4" aria-hidden="true" /> Entrega em {store.delivery.city} · {deliveryTime.short}
             </p>
             <ul className="space-y-3">
               <AnimatePresence initial={false}>

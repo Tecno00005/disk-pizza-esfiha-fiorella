@@ -48,8 +48,8 @@ export const store = {
 
   timezone: 'America/Sao_Paulo',
 
-  /** Tempo médio de entrega informado na plataforma anterior (minutos). */
-  estimatedDeliveryMinutes: 40,
+  /** Tempo de entrega em minutos (faixa informada pelo proprietário em 12/12/2026; a plataforma anterior mostrava só 40). */
+  estimatedDeliveryMinutes: { min: 40, max: 60 },
 
   /** Avaliação média exibida na plataforma anterior. */
   rating: 5.0,
@@ -124,3 +124,9 @@ export const store = {
 } as const;
 
 export type Store = typeof store;
+
+/** Tempo de entrega curto ("40–60 min") e por extenso ("40 a 60 minutos"). */
+export const deliveryTime = {
+  short: `${store.estimatedDeliveryMinutes.min}–${store.estimatedDeliveryMinutes.max} min`,
+  long: `${store.estimatedDeliveryMinutes.min} a ${store.estimatedDeliveryMinutes.max} minutos`,
+};

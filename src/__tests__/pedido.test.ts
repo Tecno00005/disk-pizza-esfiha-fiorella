@@ -219,7 +219,7 @@ describe('Dados comerciais', () => {
     expect(store.delivery.fixedFee).toBe(700);
     expect(store.delivery.neighborhoods).toEqual([]);
     expect(store.delivery.city).toBe('Imbituva');
-    expect(store.estimatedDeliveryMinutes).toBe(40);
+    expect(store.estimatedDeliveryMinutes).toEqual({ min: 40, max: 60 });
     expect(store.minimumOrder).toBe(0);
     expect(store.pickupEnabled).toBe(false);
     expect(store.paymentMethods.map((m) => m.id)).toEqual(['dinheiro', 'pix', 'debito', 'credito']);

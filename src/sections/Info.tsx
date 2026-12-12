@@ -1,7 +1,7 @@
 import { Banknote, Bike, Clock3, MapPin, Phone } from 'lucide-react';
 import { Sheet } from '../components/Sheet';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { store } from '../config/store';
+import { deliveryTime, store } from '../config/store';
 import { useStoreStatus } from '../hooks/useStoreStatus';
 import { useUI } from '../hooks/useUI';
 import { formatMoney } from '../utils/money';
@@ -51,7 +51,7 @@ export function StoreInfoContent({ compact = false }: { compact?: boolean }) {
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted">Tempo médio</dt>
-            <dd className="font-bold">~{store.estimatedDeliveryMinutes} min</dd>
+            <dd className="font-bold">{deliveryTime.short}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted">Pedido mínimo</dt>
