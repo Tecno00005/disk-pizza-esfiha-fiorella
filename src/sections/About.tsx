@@ -44,7 +44,7 @@ export function About() {
         <div className="pt-8 lg:pt-0">
           <p className="text-xs font-extrabold tracking-[0.22em] text-tomato uppercase">A casa</p>
           <h2 id="casa-title" className="mt-3 font-display-tight text-4xl leading-[1.04] font-semibold text-balance md:text-[56px]">
-            A pizzaria do chef de bigode, agora com <span className="text-basil italic">pedido online</span>.
+            Conheça mais sobre nós
           </h2>
           <div className="mt-5 max-w-xl space-y-4 text-[17px] leading-relaxed text-muted">
             <p>
