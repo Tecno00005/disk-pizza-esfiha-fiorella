@@ -46,10 +46,20 @@ export function About() {
           <h2 id="casa-title" className="mt-3 font-display-tight text-4xl leading-[1.04] font-semibold text-balance md:text-[56px]">
             A pizzaria do chef de bigode, agora com <span className="text-basil italic">pedido online</span>.
           </h2>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">
-            A {store.name} prepara pizzas e esfihas para os momentos que pedem algo especial: o jantar em família, a reunião com os amigos, a noite de filme.
-            Escolha tudo por aqui e envie o pedido direto para o nosso WhatsApp.
-          </p>
+          <div className="mt-5 max-w-xl space-y-4 text-[17px] leading-relaxed text-muted">
+            <p>
+              Em Imbituva, a Fiorella é o lugar de quem acredita que bons momentos também começam à mesa. Com pizzas e esfihas preparadas para
+              tornar cada refeição mais especial, a casa reúne sabor e praticidade em uma experiência pensada para compartilhar.
+            </p>
+            <p>
+              Seja em um jantar tranquilo em família, uma noite entre amigos ou naquele momento em que bate a vontade de comer algo gostoso, a
+              Fiorella está pronta para fazer parte da ocasião.
+            </p>
+            <p>
+              Agora, você também pode escolher seus sabores favoritos diretamente pelo nosso site e enviar seu pedido. Mais facilidade para pedir,
+              mais tempo para aproveitar.
+            </p>
+          </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {features.map((f) => (
               <li key={f.title} className="rounded-3xl bg-paper p-5 ring-1 ring-line/70">

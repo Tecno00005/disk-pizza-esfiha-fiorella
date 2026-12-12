@@ -229,9 +229,10 @@ export const products: Product[] = [
           },
           {
             "id": "9816280",
-            "name": "Eldourado",
+            "name": "Eldorado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
-            "price": 5800
+            "price": 5800,
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9816281",
@@ -307,9 +308,10 @@ export const products: Product[] = [
           },
           {
             "id": "9816293",
-            "name": "Pizzaíolo",
+            "name": "Pizzaiolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
-            "price": 5200
+            "price": 5200,
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9816294",
@@ -544,9 +546,10 @@ export const products: Product[] = [
           },
           {
             "id": "9816328",
-            "name": "Eldourado",
+            "name": "Eldorado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
-            "price": 6800
+            "price": 6800,
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9816329",
@@ -622,9 +625,10 @@ export const products: Product[] = [
           },
           {
             "id": "9816341",
-            "name": "Pizzaíolo",
+            "name": "Pizzaiolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
-            "price": 6800
+            "price": 6800,
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9816342",
@@ -885,10 +889,10 @@ export const products: Product[] = [
           },
           {
             "id": "9807421",
-            "name": "1/2 Eldourado",
+            "name": "1/2 Eldorado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
             "price": 2900,
-            "fullPrice": 5800
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807422",
@@ -975,10 +979,10 @@ export const products: Product[] = [
           },
           {
             "id": "9807434",
-            "name": "1/2 Pizzaíolo",
+            "name": "1/2 Pizzaiolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
             "price": 2600,
-            "fullPrice": 5200
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807435",
@@ -1278,10 +1282,10 @@ export const products: Product[] = [
           },
           {
             "id": "9807473",
-            "name": "1/2 Eldourado",
+            "name": "1/2 Eldorado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
             "price": 3400,
-            "fullPrice": 6800
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807474",
@@ -1369,10 +1373,10 @@ export const products: Product[] = [
           },
           {
             "id": "9807486",
-            "name": "1/2 Pizzaíolo",
+            "name": "1/2 Pizzaiolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
             "price": 3400,
-            "fullPrice": 6800
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807487",
@@ -1676,10 +1680,10 @@ export const products: Product[] = [
           },
           {
             "id": "9807525",
-            "name": "1/3 Eldourado",
+            "name": "1/3 Eldorado",
             "description": "Mussarela, presunto, bacon, milho e orégano.",
             "price": 2267,
-            "fullPrice": 6800
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807526",
@@ -1767,10 +1771,10 @@ export const products: Product[] = [
           },
           {
             "id": "9807538",
-            "name": "1/3 Pizzaíolo",
+            "name": "1/3 Pizzaiolo",
             "description": "Mussarela, bacon, calabresa e catupiry.",
             "price": 2267,
-            "fullPrice": 6800
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807539",
@@ -2271,15 +2275,17 @@ export const products: Product[] = [
           },
           {
             "id": "9807615",
-            "name": "Estrogonofe de Carne",
+            "name": "Strogonoff de Carne",
             "description": "Mussarela, estrogonofe e batata palha.",
-            "price": 700
+            "price": 700,
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9807616",
-            "name": "Estrogonofe de Frango",
+            "name": "Strogonoff de Frango",
             "description": "Mussarela, estrogonofe e batata palha.",
-            "price": 700
+            "price": 700,
+            "adjustment": "Padronização de nomes aprovada pelo proprietário em 12/12/2026. Receita e preço inalterados."
           },
           {
             "id": "9919918",

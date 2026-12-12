@@ -95,7 +95,7 @@ Bordas recheadas, adicionais, combos, promoções ativas, produtos "mais vendido
 | 3 | **Fratelo (Da Casa)** ausente na Grande 2 e 3 sabores | **Corrigido** (autorizado). Adicionados "1/2 Fratelo (Da Casa)" = R$ 43,00 e "1/3 Fratelo (Da Casa)" = R$ 28,67, pela mesma regra das demais frações (Grande Fratelo R$ 86,00 ÷ 2 ou ÷ 3); descrição copiada da opção oficial `9816346`. Pizza completa com Fratelo: R$ 86,00. Rastreável em `ajustes-catalogo.json`. |
 | 4 | **"Banana nevada"** sem fração | **Padronizado** só o nome exibido: "1/2 Banana Nevada" (Média e Grande 2 sabores), "1/3 Banana Nevada" (Grande 3 sabores), "Banana Nevada" (esfiha). Receita, descrição e preço inalterados. |
 | 5 | **Arredondamento de 1/3** (R$ 62,01 / R$ 57,99) | **Regra ajustada** (autorizado), sem arredondamento arbitrário — ver regra 5 acima. |
-| 6 | **Nomes inconsistentes** | **Só proposta** (abaixo). Nada foi renomeado. |
+| 6 | **Nomes inconsistentes** | **Padronizado** em 12/12/2026 (aprovado): Eldorado, Pizzaiolo e Strogonoff em pizzas e esfihas. Só os nomes exibidos; receitas e preços inalterados. |
 | 7 | **Pix**: chave CNPJ 19.073.381/0001-67 com favorecido pessoa física "Luiz Odirlei de Oliveira" | **Mantido como cadastrado.** Pendência do proprietário. Para ocultar a chave: `pix.key = ''`. |
 | 8 | **Telefones** | Pedidos vão **somente** para (42) 99971-1898 (`5542999711898`, botão de WhatsApp original). (42) 99165-7562 aparece apenas como "telefone cadastrado". Teste automatizado garante o número. |
 | 9 | **Fotos ilustrativas** | Mantidas até haver fotos oficiais; agora sinalizadas como "Foto ilustrativa" no produto e no cardápio. Lista de substituição em [`IMAGENS.md`](IMAGENS.md). |
@@ -108,17 +108,15 @@ Comparando cada fração com o preço da pizza inteira de 1 sabor do mesmo taman
 - **Grande 3 Sabores:** 1/3 Siciliana R$ 24,00 (Grande Siciliana R$ 68 ÷ 3 = R$ 22,67); 1/3 Calabresa com Catupiry R$ 22,67 (R$ 62 ÷ 3 = R$ 20,67).
 - **Grande 2 Sabores:** todas as metades conferem.
 
-### Proposta de padronização de nomes (aguarda aprovação — nada foi alterado)
+### Padronização de nomes (aplicada em 12/12/2026, aprovada pelo proprietário)
 
-| Hoje | Onde | Proposta |
+| Antes | Onde | Agora |
 | --- | --- | --- |
-| Eldourado | todas as pizzas salgadas | **Eldorado** (grafia correta, já usada na esfiha) |
-| Eldorado | Esfihas Salgadas | manter |
-| Pizzaíolo | todas as pizzas salgadas | **Pizzaiolo** (sem acento, como na esfiha) |
-| Strogonoff de Carne / de Frango | todas as pizzas salgadas | escolher **uma** grafia para pizza e esfiha: "Strogonoff" (mais usada em cardápios) ou "Estrogonofe" (forma aportuguesada) |
-| Estrogonofe de Carne / de Frango | Esfihas Salgadas | idem |
+| Eldourado | pizzas salgadas (1, 2 e 3 sabores) | **Eldorado** |
+| Pizzaíolo | pizzas salgadas (1, 2 e 3 sabores) | **Pizzaiolo** |
+| Estrogonofe de Carne / de Frango | Esfihas Salgadas | **Strogonoff de Carne / de Frango** |
 
-Para aplicar após aprovação: acrescentar entradas em `renomearOpcoes` de `docs/auditoria/ajustes-catalogo.json` e rodar `node scripts/build-catalog.mjs` (os testes verificam cada renomeação).
+12 opções renomeadas, cada uma registrada em `renomearOpcoes` de `docs/auditoria/ajustes-catalogo.json`, com o nome original conferido pelos testes. As descrições (ingredientes) foram mantidas como no cadastro original.
 
 ## Limitações
 
